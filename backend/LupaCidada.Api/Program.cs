@@ -1,4 +1,10 @@
+using LupaCidada.Api.Services;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddHttpClient();
+
+builder.Services.AddHttpClient<CamaraService>();
 
 builder.Services.AddOpenApi();
 
@@ -39,6 +45,23 @@ app.MapGet("/weatherforecast", () =>
     return forecast;
 })
 .WithName("GetWeatherForecast");
+
+
+app.MapGet("/api/deputados", async (CamaraService camaraService) =>
+{
+    try
+    {
+        var deputados = await camaraService.BuscarDeputadosAsync();
+
+        return Results.Ok(deputados);
+    }
+    catch (HttpRequestException)
+    {
+        return Results.Problem(
+            "Não foi possível consultar os dados da Câmara dos Deputados."
+        );
+    }
+});
 
 app.Run();
 
