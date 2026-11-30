@@ -44,4 +44,16 @@ public class CamaraService
 
         return todosDeputados;
     }
+
+public async Task<List<JsonElement>> BuscarDeputadosPorEstadoAsync(string uf)
+{
+    var todosDeputados = await BuscarDeputadosAsync();
+
+    return todosDeputados
+        .Where(deputado =>
+            deputado.GetProperty("siglaUf").GetString() == uf.ToUpperInvariant()
+        )
+        .ToList();
+}
+
 }

@@ -74,6 +74,34 @@ app.MapGet("/api/deputados", async (CamaraService camaraService) =>
     }
 });
 
+
+app.MapGet("/api/deputados/estado/{uf}", async (string uf, CamaraService camaraService) =>
+{
+    if (uf.Length != 2)
+    {
+        return Results.BadRequest("Informe uma sigla de estado válida, como RS ou SP.");
+    }
+
+    try
+    {
+        var deputados = await camaraService.BuscarDeputadosPorEstadoAsync(uf);
+
+        return Results.Ok(new
+        {
+            estado = uf.ToUpperInvariant(),
+            totalDeDeputados = deputados.Count,
+            dados = deputados
+        });
+    }
+    catch (HttpRequestException)
+    {
+        return Results.Problem(
+            "Não foi possível consultar os dados da Câmara dos Deputados."
+        );
+    }
+});
+
+
 app.Run();
 
 record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
