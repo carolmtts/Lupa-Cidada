@@ -34,7 +34,8 @@ async function buscarDeputados() {
         const resultado = await resposta.json();
 
         mensagemDeputados.textContent =
-            `${resultado.totalDeDeputados} deputados encontrados em ${resultado.estado}.`;
+           mensagemDeputados.textContent =
+            `${resultado.totalDeDeputados} deputados encontrados de ${nomeEstado(resultado.estado)}.`;
 
         exibirDeputados(resultado.dados);
 
@@ -61,10 +62,10 @@ function exibirDeputados(deputados) {
         nome.textContent = deputado.nome;
 
         const partido = document.createElement("p");
-        partido.textContent = `Partido: ${deputado.siglaPartido}`;
+        partido.textContent = `Partido: ${nomePartido(deputado.siglaPartido)}`;
 
         const estado = document.createElement("p");
-        estado.textContent = `Estado: ${deputado.siglaUf}`;
+        estado.textContent = `Estado que representa: ${nomeEstado(deputado.siglaUf)}`;
 
         cartao.appendChild(nome);
         cartao.appendChild(partido);
@@ -72,4 +73,67 @@ function exibirDeputados(deputados) {
 
         listaDeputados.appendChild(cartao);
     });
+}
+
+function nomeEstado(sigla) {
+    const estados = {
+        AC: "Acre (AC)",
+        AL: "Alagoas (AL)",
+        AP: "Amapá (AP)",
+        AM: "Amazonas (AM)",
+        BA: "Bahia (BA)",
+        CE: "Ceará (CE)",
+        DF: "Distrito Federal (DF)",
+        ES: "Espírito Santo (ES)",
+        GO: "Goiás (GO)",
+        MA: "Maranhão (MA)",
+        MT: "Mato Grosso (MT)",
+        MS: "Mato Grosso do Sul (MS)",
+        MG: "Minas Gerais (MG)",
+        PA: "Pará (PA)",
+        PB: "Paraíba (PB)",
+        PR: "Paraná (PR)",
+        PE: "Pernambuco (PE)",
+        PI: "Piauí (PI)",
+        RJ: "Rio de Janeiro (RJ)",
+        RN: "Rio Grande do Norte (RN)",
+        RS: "Rio Grande do Sul (RS)",
+        RO: "Rondônia (RO)",
+        RR: "Roraima (RR)",
+        SC: "Santa Catarina (SC)",
+        SP: "São Paulo (SP)",
+        SE: "Sergipe (SE)",
+        TO: "Tocantins (TO)"
+    };
+
+    return estados[sigla] || sigla;
+}
+
+function nomePartido(sigla) {
+    const partidos = {
+        PL: "Partido Liberal",
+        PT: "Partido dos Trabalhadores",
+        MDB: "Movimento Democrático Brasileiro",
+        PSOL: "Partido Socialismo e Liberdade",
+        PSD: "Partido Social Democrático",
+        PP: "Progressistas",
+        UNIÃO: "União Brasil",
+        REPUBLICANOS: "Republicanos",
+        PDT: "Partido Democrático Trabalhista",
+        PSB: "Partido Socialista Brasileiro",
+        PSDB: "Partido da Social Democracia Brasileira",
+        PODE: "Podemos",
+        AVANTE: "Avante",
+        PCdoB: "Partido Comunista do Brasil",
+        PV: "Partido Verde",
+        NOVO: "Partido Novo",
+        CIDADANIA: "Cidadania",
+        SOLIDARIEDADE: "Solidariedade",
+        REDE: "Rede Sustentabilidade",
+        PRD: "Partido Renovação Democrática"
+    };
+
+    return partidos[sigla] 
+        ? `${partidos[sigla]} (${sigla})`
+        : sigla;
 }
