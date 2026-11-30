@@ -47,13 +47,24 @@ app.MapGet("/weatherforecast", () =>
 .WithName("GetWeatherForecast");
 
 
+
 app.MapGet("/api/deputados", async (CamaraService camaraService) =>
 {
     try
     {
         var deputados = await camaraService.BuscarDeputadosAsync();
 
-        return Results.Ok(deputados);
+        return Results.Ok(new
+        {
+            fonte = "Câmara dos Deputados",
+            enderecoFonte = "https://dadosabertos.camara.leg.br/",
+            consultadoEm = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(
+    DateTimeOffset.UtcNow,
+    "America/Sao_Paulo"
+),
+            totalDeDeputados = deputados.Count,
+            dados = deputados
+        });
     }
     catch (HttpRequestException)
     {
