@@ -2,6 +2,17 @@ using LupaCidada.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("FrontendPolicy", policy =>
+    {
+        policy
+            .WithOrigins("http://127.0.0.1:5500", "http://localhost:5500")
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
+
 builder.Services.AddHttpClient();
 
 builder.Services.AddHttpClient<CamaraService>();
@@ -9,6 +20,8 @@ builder.Services.AddHttpClient<CamaraService>();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+app.UseCors("FrontendPolicy");
 
 app.MapGet("/api/status", () =>
 {
