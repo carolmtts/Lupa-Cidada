@@ -132,6 +132,203 @@ app.MapGet("/api/deputados/{id:int}/proposicoes", async (
     }
 });
 
+
+// Votos individuais do deputado
+app.MapGet("/api/deputados/{id:int}/votacoes", async (
+    int id,
+    CamaraService camaraService) =>
+{
+    if (id <= 0)
+    {
+        return Results.BadRequest(
+            "Informe um código válido de parlamentar."
+        );
+    }
+
+    try
+    {
+        var resultado =
+            await camaraService.BuscarVotosDeputadoAsync(id);
+
+        var consultadoEmBrasil =
+            TimeZoneInfo.ConvertTimeBySystemTimeZoneId(
+                resultado.ConsultadoEm,
+                "America/Sao_Paulo"
+            );
+
+        return Results.Ok(new
+        {
+            fonte = "Câmara dos Deputados",
+            enderecoFonte = "https://dadosabertos.camara.leg.br/",
+            consultadoEm = consultadoEmBrasil,
+            deputadoId = id,
+            totalDeVotos = resultado.Votos.Count,
+            observacao = "São exibidos os votos individuais encontrados nos registros oficiais. A ausência de registro não permite concluir que o parlamentar esteve ausente.",
+            dados = resultado.Votos
+        });
+    }
+    catch (HttpRequestException)
+    {
+        return Results.Problem(
+            "Não foi possível consultar os votos na Câmara dos Deputados."
+        );
+    }
+});
+
+
+ // Detalhes de uma votação
+app.MapGet("/api/votacoes/{idVotacao}", async (
+    string idVotacao,
+    CamaraService camaraService) =>
+{
+    try
+    {
+        var detalhes =
+            await camaraService.BuscarDetalhesVotacaoAsync(idVotacao);
+
+        return Results.Ok(new
+        {
+            fonte = "Câmara dos Deputados",
+            enderecoFonte = "https://dadosabertos.camara.leg.br/",
+            consultadoEm = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(
+                DateTimeOffset.UtcNow,
+                "America/Sao_Paulo"
+            ),
+            dados = detalhes
+        });
+    }
+    catch (HttpRequestException)
+    {
+        return Results.Problem(
+            "Não foi possível consultar os detalhes desta votação na Câmara dos Deputados."
+        );
+    }
+});
+
+
+ // Despesas parlamentares
+app.MapGet("/api/deputados/{id:int}/despesas", async (
+    int id,
+    CamaraService camaraService) =>
+{
+    if (id <= 0)
+    {
+        return Results.BadRequest(
+            "Informe um código válido de parlamentar."
+        );
+    }
+
+    try
+    {
+        var despesas =
+            await camaraService.BuscarDespesasAsync(id);
+
+        var totalDocumentos =
+            despesas.Sum(d => d.ValorDocumento);
+
+        var totalGlosas =
+            despesas.Sum(d => d.ValorGlosa);
+
+        return Results.Ok(new
+        {
+            fonte = "Câmara dos Deputados",
+            enderecoFonte = "https://dadosabertos.camara.leg.br/",
+            consultadoEm = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(
+                DateTimeOffset.UtcNow,
+                "America/Sao_Paulo"
+            ),
+            deputadoId = id,
+            totalDeDespesas = despesas.Count,
+            totalDocumentos,
+            totalGlosas,
+            dados = despesas
+        });
+    }
+    catch (HttpRequestException)
+    {
+        return Results.Problem(
+            "Não foi possível consultar as despesas na Câmara dos Deputados."
+        );
+    }
+});
+
+
+ // Profissões declaradas pelo parlamentar
+app.MapGet("/api/deputados/{id:int}/profissoes", async (
+    int id,
+    CamaraService camaraService) =>
+{
+    if (id <= 0)
+    {
+        return Results.BadRequest(
+            "Informe um código válido de parlamentar."
+        );
+    }
+
+    try
+    {
+        var profissoes =
+            await camaraService.BuscarProfissoesAsync(id);
+
+        return Results.Ok(new
+        {
+            fonte = "Câmara dos Deputados",
+            enderecoFonte = "https://dadosabertos.camara.leg.br/",
+            consultadoEm = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(
+                DateTimeOffset.UtcNow,
+                "America/Sao_Paulo"
+            ),
+            deputadoId = id,
+            totalDeProfissoes = profissoes.Count,
+            dados = profissoes
+        });
+    }
+    catch (HttpRequestException)
+    {
+        return Results.Problem(
+            "Não foi possível consultar as profissões na Câmara dos Deputados."
+        );
+    }
+});
+
+// Ocupações registradas pelo parlamentar
+app.MapGet("/api/deputados/{id:int}/ocupacoes", async (
+    int id,
+    CamaraService camaraService) =>
+{
+    if (id <= 0)
+    {
+        return Results.BadRequest(
+            "Informe um código válido de parlamentar."
+        );
+    }
+
+    try
+    {
+        var ocupacoes =
+            await camaraService.BuscarOcupacoesAsync(id);
+
+        return Results.Ok(new
+        {
+            fonte = "Câmara dos Deputados",
+            enderecoFonte = "https://dadosabertos.camara.leg.br/",
+            consultadoEm = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(
+                DateTimeOffset.UtcNow,
+                "America/Sao_Paulo"
+            ),
+            deputadoId = id,
+            totalDeOcupacoes = ocupacoes.Count,
+            dados = ocupacoes
+        });
+    }
+    catch (HttpRequestException)
+    {
+        return Results.Problem(
+            "Não foi possível consultar as ocupações na Câmara dos Deputados."
+        );
+    }
+});
+
 // Lista todos os deputados
 app.MapGet("/api/deputados", async (
     CamaraService camaraService) =>
