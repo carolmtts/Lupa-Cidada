@@ -45,15 +45,41 @@ public class CamaraService
         return todosDeputados;
     }
 
-public async Task<List<JsonElement>> BuscarDeputadosPorEstadoAsync(string uf)
-{
-    var todosDeputados = await BuscarDeputadosAsync();
+        public async Task<List<JsonElement>> BuscarDeputadosPorEstadoAsync(string uf)
+        {
+         var todosDeputados = await BuscarDeputadosAsync();
 
-    return todosDeputados
+        return todosDeputados
         .Where(deputado =>
             deputado.GetProperty("siglaUf").GetString() == uf.ToUpperInvariant()
         )
         .ToList();
+    }
+
+
+        public async Task<JsonElement> BuscarDeputadoPorIdAsync(int deputadoId)
+    {
+        var endereco =
+        $"https://dadosabertos.camara.leg.br/api/v2/deputados/{deputadoId}";
+
+        var resposta =
+        await _httpClient.GetFromJsonAsync<JsonElement>(endereco);
+
+         return resposta.GetProperty("dados").Clone();
+    }
+
+
+
+public async Task<JsonElement> BuscarProposicoesAsync(int deputadoId)
+{
+    var endereco =
+        $"https://dadosabertos.camara.leg.br/api/v2/proposicoes?idDeputadoAutor={deputadoId}&itens=100";
+
+    var resposta =
+        await _httpClient.GetFromJsonAsync<JsonElement>(endereco);
+
+    return resposta.GetProperty("dados").Clone();
 }
+
 
 }

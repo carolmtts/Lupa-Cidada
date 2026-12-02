@@ -71,9 +71,17 @@ function exibirDeputados(deputados) {
         cartao.appendChild(partido);
         cartao.appendChild(estado);
 
+        // Cria o link para o perfil individual.
+        const linkPerfil = document.createElement("a");
+
+        linkPerfil.href = `deputado.html?id=${deputado.id}`;
+        linkPerfil.textContent = "Ver perfil completo";
+
+        cartao.appendChild(linkPerfil);
+
         listaDeputados.appendChild(cartao);
-    });
-}
+        });
+    }
 
 function nomeEstado(sigla) {
     const estados = {
