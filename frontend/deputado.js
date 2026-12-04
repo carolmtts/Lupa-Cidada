@@ -141,12 +141,16 @@ function exibirPerfil(resultado) {
     contato.appendChild(email);
 
     // Fonte e horário da consulta.
-    const fonte = document.createElement("p");
-    fonte.textContent = `Fonte: ${resultado.fonte}`;
+const fonte = document.createElement("p");
+fonte.textContent = `Fonte: ${resultado.fonte}`;
 
-    const consulta = document.createElement("p");
-    consulta.textContent =
+const consulta = document.createElement("p");
+consulta.textContent =
     `Última consulta do sistema: ${new Date(resultado.consultadoEm).toLocaleString("pt-BR")}`;
+
+const avisoAtualizacao = document.createElement("p");
+avisoAtualizacao.textContent =
+    "Este horário indica quando o Lupa Cidadã consultou os dados. A resposta recebida não informa a data específica da última atualização deste cadastro pela Câmara dos Deputados.";
 
     // Organiza todos os elementos na página.
     perfil.appendChild(foto);
@@ -159,6 +163,7 @@ function exibirPerfil(resultado) {
     perfil.appendChild(contato);
     perfil.appendChild(fonte);
     perfil.appendChild(consulta);
+    perfil.appendChild(avisoAtualizacao);
 }
 
 function nomeEstado(sigla) {
@@ -263,9 +268,11 @@ async function carregarProposicoes() {
 
         const dataConsulta = new Date(resultado.consultadoEm);
 
-        mensagemProposicoes.textContent =
-            `${resultado.totalNestaConsulta} proposições encontradas. ` +
-            `Última consulta do sistema: ${dataConsulta.toLocaleString("pt-BR")}.`;
+mensagemProposicoes.textContent =
+    `${resultado.totalNestaConsulta} proposições encontradas. ` +
+    `Fonte: ${resultado.fonte}. ` +
+    `Última consulta do sistema: ${dataConsulta.toLocaleString("pt-BR")}. ` +
+    "Esse horário indica quando o Lupa Cidadã consultou os registros, não a data de atualização de cada proposição.";
 
     } catch (erro) {
         console.error(erro);
@@ -419,9 +426,11 @@ async function carregarVotacoes() {
 
         const dataConsulta = new Date(resultado.consultadoEm);
 
-        mensagemVotacoes.textContent =
-            `${resultado.totalDeVotos} registros individuais encontrados. ` +
-            `Última consulta do sistema: ${dataConsulta.toLocaleString("pt-BR")}.`;
+mensagemVotacoes.textContent =
+    `${resultado.totalDeVotos} registros individuais encontrados. ` +
+    `Fonte: ${resultado.fonte}. ` +
+    `Última consulta do sistema: ${dataConsulta.toLocaleString("pt-BR")}. ` +
+    "Esse horário indica quando o Lupa Cidadã consultou os registros, não a data em que as votações aconteceram.";
 
     } catch (erro) {
         console.error(erro);
@@ -608,15 +617,17 @@ async function carregarDespesas() {
         console.log("Consulta de despesas:", resultado);
 
         mensagemDespesas.textContent =
-            `${resultado.totalDeDespesas} documentos encontrados.`;
+    `${resultado.totalDeDespesas} documentos encontrados. ` +
+    `Fonte: ${resultado.fonte}.`;
 
         const consulta = document.createElement("p");
-        const dataConsulta = new Date(resultado.consultadoEm);
+const dataConsulta = new Date(resultado.consultadoEm);
 
-        consulta.textContent =
-            `Última consulta do sistema: ${dataConsulta.toLocaleString("pt-BR")}`;
+consulta.textContent =
+    `Última consulta do sistema: ${dataConsulta.toLocaleString("pt-BR")}. ` +
+    "Esse horário indica quando o Lupa Cidadã consultou os documentos, não a data de atualização de cada registro.";
 
-        resumoDespesas.appendChild(consulta);
+resumoDespesas.appendChild(consulta);
 
         const totalDocumentos = document.createElement("p");
         totalDocumentos.textContent =
@@ -691,20 +702,24 @@ referencia.textContent =
     `Mês de referência: ${String(despesa.mes).padStart(2, "0")}/${despesa.ano}`;
 
             if (despesa.dataDocumento) {
-                const partes =
-                    despesa.dataDocumento.substring(0, 10).split("-");
+    const partes =
+        despesa.dataDocumento.substring(0, 10).split("-");
 
-                if (partes.length === 3) {
-                    const dataFormatada = new Date(
-                        Number(partes[0]),
-                        Number(partes[1]) - 1,
-                        Number(partes[2])
-                    );
+    if (partes.length === 3) {
+        const dataFormatada = new Date(
+            Number(partes[0]),
+            Number(partes[1]) - 1,
+            Number(partes[2])
+        );
 
-                    data.textContent =
-                        `Data do documento: ${dataFormatada.toLocaleDateString("pt-BR")}`;
-                }
-            }
+        data.textContent =
+            `Data do documento: ${dataFormatada.toLocaleDateString("pt-BR")}`;
+    } else {
+        data.textContent = "Data do documento não disponível.";
+    }
+} else {
+    data.textContent = "Data do documento não informada pela fonte.";
+}
 
             const fornecedor = document.createElement("p");
             fornecedor.textContent =
@@ -726,9 +741,7 @@ referencia.textContent =
 
             cartao.appendChild(titulo);
 
-            if (data.textContent) {
-                cartao.appendChild(data);
-            }
+            cartao.appendChild(data);
 
     cartao.appendChild(referencia);
             cartao.appendChild(fornecedor);
@@ -805,6 +818,12 @@ async function carregarFormacao() {
 
         conteudoFormacao.innerHTML = "";
 
+        const explicacao = document.createElement("p");
+explicacao.textContent =
+    "As informações abaixo correspondem aos registros profissionais disponíveis no cadastro consultado da Câmara dos Deputados. O preenchimento incompleto não significa necessariamente ausência de experiência profissional.";
+
+conteudoFormacao.appendChild(explicacao);
+
         // Escolaridade
         const tituloEscolaridade = document.createElement("h3");
         tituloEscolaridade.textContent = "Escolaridade";
@@ -855,7 +874,7 @@ escolaridade.textContent =
         } else {
             const mensagem = document.createElement("p");
             mensagem.textContent =
-                "Nenhuma profissão foi informada no cadastro consultado.";
+    "Nenhuma profissão consta nos registros preenchidos consultados na Câmara dos Deputados.";
 
             conteudoFormacao.appendChild(mensagem);
         }
@@ -922,6 +941,15 @@ const dataConsulta = new Date(
 
         conteudoFormacao.appendChild(fonte);
         conteudoFormacao.appendChild(consulta);
+
+        conteudoFormacao.appendChild(fonte);
+conteudoFormacao.appendChild(consulta);
+
+const avisoAtualizacao = document.createElement("p");
+avisoAtualizacao.textContent =
+    "O horário indica quando o Lupa Cidadã consultou as informações. A resposta recebida não informa a data específica da última atualização desses registros pela Câmara dos Deputados.";
+
+conteudoFormacao.appendChild(avisoAtualizacao);
 
     } catch (erro) {
         console.error("Erro ao carregar formação e trajetória:", erro);
