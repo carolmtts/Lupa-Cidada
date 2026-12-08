@@ -122,6 +122,82 @@ public async Task<JsonElement> BuscarProposicoesAsync(int deputadoId)
 }
 
 
+public async Task<JsonElement> BuscarTemasProposicaoAsync(int proposicaoId)
+{
+    var endereco =
+        $"https://dadosabertos.camara.leg.br/api/v2/proposicoes/{proposicaoId}/temas";
+
+    var resposta =
+        await _httpClient.GetFromJsonAsync<JsonElement>(endereco);
+
+    return resposta.GetProperty("dados").Clone();
+}
+
+
+public async Task<JsonElement> BuscarListaTemasAsync()
+{
+    const string endereco =
+        "https://dadosabertos.camara.leg.br/api/v2/referencias/proposicoes/codTema";
+
+    var resposta =
+        await _httpClient.GetFromJsonAsync<JsonElement>(endereco);
+
+    return resposta.GetProperty("dados").Clone();
+}
+
+
+public async Task<JsonElement> BuscarListaTiposProposicoesAsync()
+{
+    const string endereco =
+        "https://dadosabertos.camara.leg.br/api/v2/referencias/proposicoes/siglaTipo";
+
+    var resposta =
+        await _httpClient.GetFromJsonAsync<JsonElement>(endereco);
+
+    return resposta.GetProperty("dados").Clone();
+}
+
+public async Task<int> ContarProposicoesPorTemaAsync(
+    int deputadoId,
+    int codTema)
+{
+    int total = 0;
+
+    string? endereco =
+        $"https://dadosabertos.camara.leg.br/api/v2/proposicoes?idDeputadoAutor={deputadoId}&codTema={codTema}&itens=100";
+
+    while (!string.IsNullOrEmpty(endereco))
+    {
+        var resposta =
+            await _httpClient.GetFromJsonAsync<JsonElement>(endereco);
+
+        var dados = resposta.GetProperty("dados");
+
+        total += dados.GetArrayLength();
+
+        endereco = null;
+
+        if (resposta.TryGetProperty("links", out var links))
+        {
+            foreach (var link in links.EnumerateArray())
+            {
+                if (
+                    link.TryGetProperty("rel", out var rel) &&
+                    rel.GetString() == "next" &&
+                    link.TryGetProperty("href", out var href)
+                )
+                {
+                    endereco = href.GetString();
+                    break;
+                }
+            }
+        }
+    }
+
+    return total;
+}
+
+
 public async Task<(List<VotoDeputadoDto> Votos, DateTimeOffset ConsultadoEm)>
     BuscarVotosDeputadoAsync(int deputadoId)
 {
@@ -384,4 +460,95 @@ public async Task<List<OcupacaoDto>> BuscarOcupacoesAsync(int deputadoId)
     return ocupacoes ?? new List<OcupacaoDto>();
 }
 
+
+public async Task<List<JsonElement>> BuscarOrgaosAsync(int deputadoId)
+{
+    if (deputadoId <= 0)
+    {
+        throw new ArgumentException("Código de parlamentar inválido.");
+    }
+
+    return await BuscarParticipacoesAsync(deputadoId, "orgaos");
 }
+
+public async Task<List<JsonElement>> BuscarFrentesAsync(int deputadoId)
+{
+    if (deputadoId <= 0)
+    {
+        throw new ArgumentException("Código de parlamentar inválido.");
+    }
+
+    return await BuscarParticipacoesAsync(deputadoId, "frentes");
+}
+
+private async Task<List<JsonElement>> BuscarParticipacoesAsync(
+    int deputadoId,
+    string tipo)
+{
+    var resultados = new List<JsonElement>();
+
+    string? endereco =
+    tipo == "frentes"
+        ? $"https://dadosabertos.camara.leg.br/api/v2/deputados/{deputadoId}/frentes"
+        : $"https://dadosabertos.camara.leg.br/api/v2/deputados/{deputadoId}/orgaos?itens=100&pagina=1";
+
+    while (!string.IsNullOrEmpty(endereco))
+    {
+        using var requisicao = new HttpRequestMessage(
+    HttpMethod.Get,
+    endereco
+);
+
+requisicao.Headers.Accept.ParseAdd("application/json");
+
+using var respostaHttp =
+    await _httpClient.SendAsync(requisicao);
+
+if (!respostaHttp.IsSuccessStatusCode)
+{
+    var detalhe = await respostaHttp.Content.ReadAsStringAsync();
+
+    throw new HttpRequestException(
+        $"Erro da Câmara: {(int)respostaHttp.StatusCode} - {detalhe}"
+    );
+}
+
+var resposta =
+    await respostaHttp.Content.ReadFromJsonAsync<JsonElement>();
+
+        if (!resposta.TryGetProperty("dados", out var dados) ||
+            dados.ValueKind != JsonValueKind.Array)
+        {
+            break;
+        }
+
+        foreach (var item in dados.EnumerateArray())
+        {
+            resultados.Add(item.Clone());
+        }
+
+        endereco = null;
+
+        if (resposta.TryGetProperty("links", out var links))
+        {
+            foreach (var link in links.EnumerateArray())
+            {
+                if (
+                    link.TryGetProperty("rel", out var rel) &&
+                    rel.GetString() == "next" &&
+                    link.TryGetProperty("href", out var href)
+                )
+                {
+                    endereco = href.GetString();
+                    break;
+                }
+            }
+        }
+    }
+
+    return resultados;
+}
+
+}
+
+

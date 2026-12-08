@@ -34,37 +34,77 @@
             <p>Carregando informações do parlamentar...</p>
         </section>
 
-        <section id="sobre-mandato">
-    <h2>Sobre o mandato</h2>
-
-    <div id="sobre-mandato-conteudo">
-        <p>Carregando informações...</p>
-    </div>
-</section>
-
-        
 <section id="proposicoes">
-    <h2>Projetos e proposições</h2>
+    <div class="proposta-introducao">
+        <p class="sobretitulo">ATUAÇÃO PARLAMENTAR</p>
+        <h2>Proposições</h2>
 
-    <p>
-        Proposições são propostas e documentos apresentados à Câmara.
-        Podem ser projetos de lei, requerimentos e outros tipos de iniciativa.
-    </p>
+<p>
+    Proposições são propostas que tramitam na Câmara dos Deputados.
+    O deputado pode participar delas de três formas:
+</p>
 
-    <p>
-        A lista inclui registros em que o parlamentar aparece como autor
-        ou signatário.
-    </p>
+<ul>
+    <br><strong>Como autor:</strong> quando apresenta a proposta.</li>
+    <br><strong>Como signatário:</strong> quando assina a proposta junto com o autor, demonstrando apoio.</li>
+    <br><strong>Como relator:</strong> quando analisa a proposta e apresenta sua opinião sobre ela.</li>
+</ul>
+</div>
+    
+<div id="panorama-proposicoes">
 
-    <p id="mensagem-proposicoes">
-        Carregando proposições...
-    </p>
+    <h3 id="total-proposicoes">
+    Carregando participação do deputado...
+</h3>
 
-    <div id="lista-proposicoes"></div>
+    <div id="visualizacoes-proposicoes">
+
+        <section id="assuntos-proposicoes">
+            <h3>Principais temas</h3>
+
+            <p>
+    Veja os oito assuntos mais frequentes nas proposições das quais o deputado participa. Quanto maior o bloco, maior o número de proposições sobre o tema.
+</p>
+
+            <div id="mapa-temas-proposicoes"></div>
+
+        </section>
+
+        <section id="tipos-proposicoes">
+            <h3>Tipos de proposições mais utilizados</h3>
+
+<p>
+    Veja os tipos de proposições em que o deputado mais participa. <strong><br>Passe o mouse sobre o gráfico para ver os detalhes.</strong>
+</p>
+            <div id="grafico-tipos-container">
+
+    <div id="grafico-tipos-proposicoes"></div>
+
+    <div id="etiqueta-tipo-proposicao"
+         class="etiqueta-estado">
+    </div>
+
+    <div id="descricao-tipo-proposicao"></div>
+
+</div>
+
+        </section>
+
+    </div>
+
+</div>
+
+<div class="acoes-proposicoes">
+    <button id="ver-todas-proposicoes" type="button">
+        Ver todas as proposições
+    </button>
+</div>
+
+<p id="mensagem-proposicoes">Carregando proposições...</p>
+
+<div id="lista-proposicoes"></div>
 </section>
 
-
-        
 <section id="votacoes">
     <h2>Votações</h2>
 
@@ -114,20 +154,6 @@
     <div id="resumo-despesas"></div>
 
     <div id="lista-despesas"></div>
-</section>
-
-
-        <section id="formacao" class="secao-extra">
-    <h2>Formação e trajetória profissional</h2>
-
-    <p>
-        Informações de escolaridade, profissões e ocupações
-        registradas na Câmara dos Deputados.
-    </p>
-
-    <div id="conteudo-formacao">
-        <p>Aguardando consulta das informações profissionais...</p>
-    </div>
 </section>
 
     </main>

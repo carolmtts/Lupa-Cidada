@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mapa interativo | Lupa Cidadã</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <h1>Mapa de representação dos estados</h1>
+
+        <p>
+            Selecione um estado para conhecer a quantidade
+            de deputados federais que ele elege.
+        </p>
+
+        <div id="mapa-container">
+    <div id="mapa-brasil">
+        <p>Carregando mapa do Brasil...</p>
+    </div>
+
+    <div id="etiqueta-estado"></div>
+</div>
+
+        <div id="informacoes-estado" aria-live="polite">
+            Selecione um estado no mapa.
+        </div>
+    </main>
+
+    <script src="mapa-brasil.js"></script>
+
+</body>
+</html>

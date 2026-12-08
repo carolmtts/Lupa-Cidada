@@ -133,6 +133,102 @@ app.MapGet("/api/deputados/{id:int}/proposicoes", async (
 });
 
 
+app.MapGet("/api/proposicoes/{id:int}/temas", async (
+    int id,
+    CamaraService camaraService) =>
+{
+    if (id <= 0)
+    {
+        return Results.BadRequest(
+            "Informe um código válido de proposição."
+        );
+    }
+
+    try
+    {
+        var temas =
+            await camaraService.BuscarTemasProposicaoAsync(id);
+
+        return Results.Ok(temas);
+    }
+    catch (HttpRequestException)
+    {
+        return Results.Problem(
+            "Não foi possível consultar os temas na Câmara dos Deputados."
+        );
+    }
+});
+
+
+app.MapGet("/api/proposicoes/temas", async (
+    CamaraService camaraService) =>
+{
+    try
+    {
+        var temas = await camaraService.BuscarListaTemasAsync();
+
+        return Results.Ok(temas);
+    }
+    catch (HttpRequestException)
+    {
+        return Results.Problem(
+            "Não foi possível consultar os temas na Câmara dos Deputados."
+        );
+    }
+});
+
+
+app.MapGet("/api/proposicoes/tipos", async (
+    CamaraService camaraService) =>
+{
+    try
+    {
+        var tipos = await camaraService.BuscarListaTiposProposicoesAsync();
+
+        return Results.Ok(tipos);
+    }
+    catch (HttpRequestException)
+    {
+        return Results.Problem(
+            "Não foi possível consultar os tipos de proposições na Câmara dos Deputados."
+        );
+    }
+});
+
+
+app.MapGet("/api/deputados/{id:int}/proposicoes/temas/{codTema:int}", async (
+    int id,
+    int codTema,
+    CamaraService camaraService) =>
+{
+    if (id <= 0 || codTema <= 0)
+    {
+        return Results.BadRequest(
+            "Informe códigos válidos de deputado e tema."
+        );
+    }
+
+    try
+    {
+        var total =
+            await camaraService.ContarProposicoesPorTemaAsync(id, codTema);
+
+        return Results.Ok(new
+        {
+            deputadoId = id,
+            codTema,
+            total
+        });
+    }
+    catch (HttpRequestException)
+    {
+        return Results.Problem(
+            "Não foi possível consultar as proposições na Câmara."
+        );
+    }
+});
+
+
 // Votos individuais do deputado
 app.MapGet("/api/deputados/{id:int}/votacoes", async (
     int id,
@@ -327,6 +423,85 @@ app.MapGet("/api/deputados/{id:int}/ocupacoes", async (
             "Não foi possível consultar as ocupações na Câmara dos Deputados."
         );
     }
+});
+
+// Órgãos dos quais o deputado participa
+app.MapGet("/api/deputados/{id:int}/orgaos", async (
+    int id,
+    CamaraService camaraService) =>
+{
+    if (id <= 0)
+    {
+        return Results.BadRequest(
+            "Informe um código válido de parlamentar."
+        );
+    }
+
+    try
+    {
+        var orgaos =
+            await camaraService.BuscarOrgaosAsync(id);
+
+        return Results.Ok(new
+        {
+            fonte = "Câmara dos Deputados",
+            enderecoFonte = "https://dadosabertos.camara.leg.br/",
+            consultadoEm = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(
+                DateTimeOffset.UtcNow,
+                "America/Sao_Paulo"
+            ),
+            deputadoId = id,
+            totalDeOrgaos = orgaos.Count,
+            dados = orgaos
+        });
+    }
+    catch (HttpRequestException)
+    {
+        return Results.Problem(
+            "Não foi possível consultar os órgãos na Câmara dos Deputados."
+        );
+    }
+});
+
+// Frentes parlamentares das quais o deputado participa
+app.MapGet("/api/deputados/{id:int}/frentes", async (
+    int id,
+    CamaraService camaraService) =>
+{
+    if (id <= 0)
+    {
+        return Results.BadRequest(
+            "Informe um código válido de parlamentar."
+        );
+    }
+
+    try
+    {
+        var frentes =
+            await camaraService.BuscarFrentesAsync(id);
+
+        return Results.Ok(new
+        {
+            fonte = "Câmara dos Deputados",
+            enderecoFonte = "https://dadosabertos.camara.leg.br/",
+            consultadoEm = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(
+                DateTimeOffset.UtcNow,
+                "America/Sao_Paulo"
+            ),
+            deputadoId = id,
+            totalDeFrentes = frentes.Count,
+            dados = frentes
+        });
+    }
+    catch (HttpRequestException ex)
+{
+    Console.WriteLine("ERRO NA CONSULTA DE FRENTES:");
+    Console.WriteLine(ex.ToString());
+
+    return Results.Problem(
+        "Não foi possível consultar as frentes parlamentares na Câmara dos Deputados."
+    );
+}
 });
 
 // Lista todos os deputados

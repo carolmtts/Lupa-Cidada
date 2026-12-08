@@ -5,7 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Lupa Cidadã | Entenda a política</title>
+    <meta
+        name="description"
+        content="O Lupa Cidadã transforma dados públicos sobre representantes políticos em informações acessíveis e fáceis de compreender."
+    >
+
+    <title>Lupa Cidadã | Informação pública para todos</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -16,118 +21,134 @@
         <div class="container">
             <h1>Lupa Cidadã</h1>
 
-            <nav>
+            <nav aria-label="Navegação principal">
                 <a href="#inicio">Início</a>
                 <a href="#explore">Explore</a>
-                <a href="#sobre">Sobre</a>
+                <a href="#sobre">Sobre o projeto</a>
             </nav>
         </div>
     </header>
 
-    <!-- Apresentação principal -->
     <main>
 
+        <!-- Apresentação principal -->
         <section id="inicio" class="hero">
             <div class="container">
 
-                <h2>Entenda a política sem complicação.</h2>
-
-                <p>
-                    Informações públicas, explicadas de forma simples
-                    para você acompanhar quem representa seus interesses.
+                <p class="hero-identificacao">
+                    INFORMAÇÃO PÚBLICA, ENTENDIMENTO ACESSÍVEL
                 </p>
 
-                <div class="search-box">
-                    <input
-                        type="text"
-                        placeholder="O que você deseja conhecer?"
-                    >
+                <h2>
+                    Você sabe o que seus representantes fazem
+                    depois de eleitos?
+                </h2>
 
-                    <button type="button">Buscar</button>
-                </div>
+                <p>
+                    Acompanhar a política não deveria exigir conhecimento
+                    técnico. Consulte informações públicas, conheça seus
+                    representantes e entenda melhor o trabalho que eles realizam.
+                </p>
+
+                <a class="botao-principal" href="#explore">
+                    Conheça o projeto
+                </a>
 
             </div>
         </section>
 
+        <!-- Como o projeto ajuda -->
+        <section class="proposta container">
 
-        <!-- Consulta de deputados -->
-        <section id="deputados" class="explore container">
+            <div class="proposta-introducao">
+                <p class="sobretitulo">POR QUE O LUPA CIDADÃ EXISTE?</p>
 
-            <h2>Conheça seus deputados</h2>
+                <h2>
+                    Dados públicos também precisam ser compreensíveis.
+                </h2>
 
-            <p>
-                Descubra quem representa seu estado na Câmara dos Deputados.
-            </p>
-
-            <div class="search-box">
-                <select id="estado">
-                    <option value="">Selecione seu estado</option>
-                    <option value="AC">Acre</option>
-                    <option value="AL">Alagoas</option>
-                    <option value="AP">Amapá</option>
-                    <option value="AM">Amazonas</option>
-                    <option value="BA">Bahia</option>
-                    <option value="CE">Ceará</option>
-                    <option value="DF">Distrito Federal</option>
-                    <option value="ES">Espírito Santo</option>
-                    <option value="GO">Goiás</option>
-                    <option value="MA">Maranhão</option>
-                    <option value="MT">Mato Grosso</option>
-                    <option value="MS">Mato Grosso do Sul</option>
-                    <option value="MG">Minas Gerais</option>
-                    <option value="PA">Pará</option>
-                    <option value="PB">Paraíba</option>
-                    <option value="PR">Paraná</option>
-                    <option value="PE">Pernambuco</option>
-                    <option value="PI">Piauí</option>
-                    <option value="RJ">Rio de Janeiro</option>
-                    <option value="RN">Rio Grande do Norte</option>
-                    <option value="RS">Rio Grande do Sul</option>
-                    <option value="RO">Rondônia</option>
-                    <option value="RR">Roraima</option>
-                    <option value="SC">Santa Catarina</option>
-                    <option value="SP">São Paulo</option>
-                    <option value="SE">Sergipe</option>
-                    <option value="TO">Tocantins</option>
-                </select>
-
-                <button id="buscar-deputados" type="button">
-                    Buscar deputados
-                </button>
+                <p>
+                    Muitas informações sobre a política estão disponíveis
+                    na internet, mas nem sempre são fáceis de encontrar
+                    ou entender. O Lupa Cidadã busca aproximar esses dados
+                    das pessoas.
+                </p>
             </div>
 
-            <p id="mensagem-deputados" aria-live="polite"></p>
+            <div class="principios">
 
-            <div id="lista-deputados" class="cards"></div>
+                <article>
+                    <h3>Consultar</h3>
+                    <p>
+                        Acesse informações provenientes de fontes
+                        públicas oficiais.
+                    </p>
+                </article>
+
+                <article>
+                    <h3>Compreender</h3>
+                    <p>
+                        Encontre explicações em linguagem simples,
+                        sem perder o significado dos dados.
+                    </p>
+                </article>
+
+                <article>
+                    <h3>Acompanhar</h3>
+                    <p>
+                        Conheça registros e atividades dos
+                        representantes políticos.
+                    </p>
+                </article>
+
+            </div>
 
         </section>
 
+        <!-- Área disponível -->
+        <section id="explore" class="areas">
 
-        <!-- Funcionalidades -->
-        <section id="explore" class="explore container">
+            <div class="container">
 
-            <h2>Explore a política</h2>
+                <p class="sobretitulo">EXPLORE AS INFORMAÇÕES</p>
 
-            <div class="cards">
+                <h2>O que você pode consultar</h2>
 
-                <article class="card">
-                    <h3>Deputados</h3>
-                    <p>Conheça seus representantes e acompanhe seus mandatos.</p>
-                </article>
+                <p class="areas-introducao">
+                    Comece conhecendo os representantes que atuam
+                    na Câmara dos Deputados.
+                </p>
 
-                <article class="card">
-                    <h3>Despesas</h3>
-                    <p>Entenda como os recursos públicos são utilizados.</p>
-                </article>
+                <article class="area-destaque">
 
-                <article class="card">
-                    <h3>Projetos de lei</h3>
-                    <p>Descubra quais propostas estão sendo discutidas.</p>
-                </article>
+                    <div class="area-conteudo">
 
-                <article class="card">
-                    <h3>Votações</h3>
-                    <p>Acompanhe as decisões tomadas pelos parlamentares.</p>
+                        <p class="area-categoria">
+                            CÂMARA DOS DEPUTADOS
+                        </p>
+
+                        <h3>Deputados federais</h3>
+
+                        <p>
+    Os deputados federais criam e votam leis, fiscalizam
+    o governo e representam a população.
+</p>
+
+<p>
+    Conheça quem são os deputados federais eleitos e acompanhe
+    seus projetos, votos, gastos e atividades na Câmara.
+</p>
+
+                        <a href="deputados.html" class="link-area">
+                            Conhecer os deputados
+                        </a>
+
+                    </div>
+
+                    <div class="area-numero" aria-hidden="true">
+                        01
+                    </div>
+
                 </article>
 
             </div>
@@ -136,25 +157,32 @@
 
         <!-- Sobre o projeto -->
         <section id="sobre" class="about container">
-            <h2>Política mais próxima de você</h2>
+
+            <p class="sobretitulo">SOBRE O PROJETO</p>
+
+            <h2>A política é pública. O entendimento também deveria ser.</h2>
 
             <p>
-                O Lupa Cidadã transforma dados públicos em informações
-                acessíveis, promovendo transparência e participação cidadã.
+                O Lupa Cidadã é um projeto que utiliza dados públicos
+                para tornar informações políticas mais acessíveis.
+                Seu compromisso é apresentar informações de maneira
+                clara, neutra e transparente, sempre indicando
+                suas fontes oficiais.
             </p>
+
         </section>
 
     </main>
 
     <!-- Rodapé -->
     <footer>
-        <p>
-            Lupa Cidadã — A política é pública.
-            O entendimento também deveria ser.
-        </p>
+        <div class="container">
+            <p>
+                Lupa Cidadã — A política é pública.
+                O entendimento também deveria ser.
+            </p>
+        </div>
     </footer>
-
-    <script src="script.js"></script>
 
 </body>
 </html>

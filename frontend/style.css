@@ -1,4 +1,17 @@
 
+/* Identidade visual do Lupa Cidadã */
+:root {
+    --azul-marinho: #123b5d;
+    --azul-petroleo: #176b87;
+    --verde-petroleo: #237b72;
+    --fundo: #f4f6f5;
+    --branco: #ffffff;
+    --texto: #263746;
+    --texto-suave: #526273;
+    --destaque: #e8b957;
+    --borda: #e1e7e8;
+}
+
 /* Configurações gerais */
 * {
     margin: 0;
@@ -12,9 +25,9 @@ html {
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    color: #243342;
-    background-color: #f5f7fa;
-    line-height: 1.6;
+    color: var(--texto);
+    background-color: var(--fundo);
+    line-height: 1.65;
 }
 
 .container {
@@ -25,9 +38,10 @@ body {
 
 /* Cabeçalho */
 header {
-    background-color: #123b5d;
-    color: white;
-    padding: 20px 0;
+    background-color: var(--azul-marinho);
+    color: var(--branco);
+    padding: 18px 0;
+    border-bottom: 3px solid var(--verde-petroleo);
 }
 
 header .container {
@@ -58,53 +72,26 @@ nav a:hover {
 
 /* Apresentação principal */
 .hero {
-    background: linear-gradient(135deg, #123b5d, #176b87);
-    color: white;
-    text-align: center;
-    padding: 90px 20px;
+    background-color: var(--azul-marinho);
+    color: var(--branco);
+    text-align: left;
+    padding: 32px 0 36px;
+    border-bottom: 5px solid var(--verde-petroleo);
 }
 
 .hero h2 {
-    font-size: 38px;
-    margin-bottom: 18px;
+    max-width: 760px;
+    margin: 0 0 24px;
+    font-size: 44px;
+    line-height: 1.18;
+    letter-spacing: -1px;
 }
 
 .hero p {
-    max-width: 650px;
-    margin: 0 auto 30px;
+    max-width: 680px;
+    margin: 0 0 30px;
     font-size: 18px;
-}
-
-/* Campo de busca */
-.search-box {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    max-width: 600px;
-    margin: 0 auto;
-}
-
-.search-box input {
-    flex: 1;
-    min-width: 0;
-    padding: 15px;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-}
-
-.search-box button {
-    padding: 15px 25px;
-    border: none;
-    border-radius: 8px;
-    background-color: #f2b84b;
-    color: #243342;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.search-box button:hover {
-    background-color: #e5a72f;
+    color: #e2eaf0;
 }
 
 /* Área de funcionalidades */
@@ -114,17 +101,6 @@ nav a:hover {
 }
 
 .explore h2,
-.about h2 {
-    text-align: center;
-    font-size: 28px;
-    margin-bottom: 30px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-}
 
 .card {
     background-color: white;
@@ -132,6 +108,64 @@ nav a:hover {
     border-radius: 12px;
     border: 1px solid #e1e7ed;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+
+
+/* Cartões de deputados */
+.card-deputado {
+    display: grid;
+    grid-template-columns: 85px minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 6px;
+    align-items: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-deputado:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(18, 59, 93, 0.10);
+}
+
+.foto-deputado {
+    width: 85px;
+    height: 100px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 10px;
+    background-color: #edf1f5;
+}
+
+.informacoes-deputado {
+    min-width: 0;
+}
+
+.card-deputado h3 {
+    margin-bottom: 10px;
+    color: #123b5d;
+}
+
+.card-deputado p {
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #526273;
+}
+
+.link-perfil {
+    grid-column: 1 / -1;
+    justify-self: start;
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 7px;
+    background-color: #176b87;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+.link-perfil:hover {
+    background-color: #123b5d;
 }
 
 .card h3 {
@@ -142,7 +176,17 @@ nav a:hover {
 
 /* Sobre o projeto */
 .about {
-    padding-bottom: 70px;
+    padding-top: 52px;
+    padding-bottom: 52px;
+    text-align: center;
+}
+
+.about h2 {
+    max-width: 700px;
+    margin: 0 auto 16px;
+    color: var(--azul-marinho);
+    font-size: 30px;
+    line-height: 1.3;
     text-align: center;
 }
 
@@ -152,12 +196,29 @@ nav a:hover {
     font-size: 17px;
 }
 
+.about p:last-child {
+    max-width: 720px;
+    color: var(--texto-suave);
+    font-size: 17px;
+}
+
 /* Rodapé */
 footer {
-    background-color: #123b5d;
-    color: white;
-    text-align: center;
-    padding: 22px;
+    background-color: var(--azul-marinho);
+    color: var(--branco);
+    padding: 26px 20px;
+}
+
+footer .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+footer p {
+    margin: 0;
+    text-align: left;
+    line-height: 1.6;
 }
 
 /* Adaptação para celulares */
@@ -177,16 +238,1143 @@ footer {
     .hero h2 {
         font-size: 29px;
     }
+}
 
-    .search-box {
+
+/* Identidade editorial da página inicial */
+
+.sobretitulo,
+.hero-identificacao,
+.area-categoria {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.4px;
+}
+
+.sobretitulo {
+    color: var(--verde-petroleo);
+    margin-bottom: 14px;
+}
+
+/* Apresentação principal */
+
+.hero-identificacao {
+    color: #b9d6d8;
+    margin-bottom: 24px;
+}
+
+.hero p:not(.hero-identificacao) {
+    max-width: 650px;
+    margin-bottom: 30px;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.botao-principal {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: var(--verde-petroleo);
+    color: var(--branco);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.botao-principal:hover {
+    background-color: #195e57;
+}
+
+/* Proposta do projeto */
+
+.proposta {
+    padding-top: 48px;
+    padding-bottom: 48px;
+}
+
+.proposta-introducao {
+    max-width: 720px;
+    margin-bottom: 42px;
+}
+
+.proposta-introducao h2,
+.areas h2,
+.about h2 {
+    color: var(--azul-marinho);
+    font-size: 30px;
+    line-height: 1.3;
+    margin-bottom: 16px;
+}
+
+.proposta-introducao > p:last-child {
+    color: var(--texto-suave);
+    font-size: 17px;
+    max-width: 680px;
+}
+
+.principios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    border-top: 1px solid var(--borda);
+    padding-top: 28px;
+}
+
+.principios article {
+    padding-right: 20px;
+}
+
+.principios h3 {
+    color: var(--azul-marinho);
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.principios p {
+    color: var(--texto-suave);
+    font-size: 15px;
+}
+
+/* Área disponível */
+
+.areas {
+    background-color: #eaf0ee;
+    padding: 72px 0;
+}
+
+.areas-introducao {
+    color: var(--texto-suave);
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+.area-destaque {
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-left: 5px solid var(--verde-petroleo);
+    padding: 34px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.area-conteudo {
+    max-width: 680px;
+}
+
+.area-categoria {
+    color: var(--verde-petroleo);
+    margin-bottom: 12px;
+}
+
+.area-destaque h3 {
+    color: var(--azul-marinho);
+    font-size: 26px;
+    margin-bottom: 14px;
+}
+
+.area-destaque p:not(.area-categoria) {
+    color: var(--texto-suave);
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.link-area {
+    color: var(--azul-petroleo);
+    font-weight: bold;
+    text-decoration: none;
+    border-bottom: 1px solid var(--azul-petroleo);
+    padding-bottom: 4px;
+}
+
+.link-area:hover {
+    color: var(--azul-marinho);
+}
+
+.area-numero {
+    color: #dce7e3;
+    font-size: 76px;
+    font-weight: bold;
+}
+
+/* Ajustes para telas menores */
+
+@media (max-width: 650px) {
+    .hero h2 {
+        font-size: 34px;
+    }
+
+    .proposta,
+    .about {
+        padding-top: 52px;
+        padding-bottom: 52px;
+    }
+
+    .principios {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .areas {
+        padding: 52px 0;
+    }
+
+    .area-destaque {
+        padding: 24px;
+    }
+
+    .area-numero {
+        display: none;
+    }
+}
+
+
+/* Apresentação da página de deputados */
+
+.pagina-introducao {
+    padding: 48px 0;
+}
+
+.pagina-introducao h2 {
+    color: var(--azul-marinho);
+    font-size: 32px;
+    margin-bottom: 16px;
+}
+
+.pagina-introducao > .container > p {
+    max-width: 760px;
+    color: var(--texto-suave);
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.pagina-introducao h3 {
+    color: var(--azul-marinho);
+    font-size: 23px;
+    margin-top: 36px;
+    margin-bottom: 24px;
+}
+
+.funcoes-deputados {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    border-top: 1px solid var(--borda);
+    padding-top: 26px;
+}
+
+.funcoes-deputados article {
+    padding-right: 20px;
+}
+
+.funcoes-deputados h4 {
+    color: var(--azul-marinho);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.funcoes-deputados p {
+    color: var(--texto-suave);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+@media (max-width: 650px) {
+    .funcoes-deputados {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .pagina-introducao h2 {
+        font-size: 28px;
+    }
+}
+
+/* Consulta de deputados por estado */
+
+.consulta-deputados {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 32px;
+    padding-bottom: 20px;
+    border-top: 1px solid var(--borda);
+    width: 100%;
+}
+
+.consulta-introducao {
+    max-width: 720px;
+    margin-bottom: 26px;
+}
+
+.consulta-introducao h3 {
+    color: var(--azul-marinho);
+    font-size: 25px;
+    margin-top: 8px;
+    margin-bottom: 12px;
+}
+
+.consulta-introducao > p:last-child {
+    color: var(--texto-suave);
+    font-size: 15px;
+}
+
+.campo-consulta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.campo-consulta label {
+    font-weight: bold;
+    color: var(--texto);
+}
+
+.campo-consulta select {
+    min-width: 220px;
+    padding: 11px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 5px;
+    background-color: var(--branco);
+    color: var(--texto);
+    font-size: 15px;
+}
+
+.campo-consulta button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--azul-petroleo);
+    color: var(--branco);
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.campo-consulta button:hover {
+    background-color: var(--azul-marinho);
+}
+
+.campo-consulta button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#mensagem-deputados {
+    margin-top: 22px;
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.lista-deputados {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+    margin-bottom: 0;
+    padding-bottom: 20px;
+}
+
+@media (max-width: 650px) {
+    .campo-consulta {
+        align-items: stretch;
         flex-direction: column;
     }
 
-    .search-box button {
+    .campo-consulta select,
+    .campo-consulta button {
         width: 100%;
     }
 
-    .cards {
+    .lista-deputados {
         grid-template-columns: 1fr;
     }
+}
+
+/* Ajuste de altura dos cards de deputados */
+
+.card-deputado {
+    padding: 14px;
+    row-gap: 6px;
+}
+
+.card-deputado h3 {
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+.card-deputado p {
+    margin-bottom: 3px;
+    line-height: 1.4;
+}
+
+.link-perfil {
+    padding: 7px 12px;
+    font-size: 13px;
+}
+
+#mapa-brasil {
+    width: 100%;
+    max-width: 650px;
+    margin: 30px auto;
+}
+
+#mapa-brasil svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#mapa-brasil path {
+    fill: #dce8e8;
+    stroke: #ffffff;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    cursor: pointer;
+    transition: fill 0.2s ease;
+}
+
+#mapa-brasil path:hover,
+#mapa-brasil path:focus {
+    fill: #e8b957;
+    outline: none;
+}
+
+#mapa-brasil path:focus-visible {
+    stroke: #123b5d;
+    stroke-width: 3;
+}
+
+#mapa-container {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    margin: 30px auto;
+}
+
+#etiqueta-estado {
+    display: none;
+    position: absolute;
+    z-index: 2;
+    padding: 8px 12px;
+    background: var(--azul-marinho);
+    color: white;
+    font-size: 13px;
+    border-radius: 4px;
+    pointer-events: none;
+    white-space: normal;
+}
+
+.mapa-representacao {
+    padding-top: 16px;
+    padding-bottom: 0;
+    border-bottom: 1px solid var(--borda);
+}
+
+.mapa-representacao .consulta-introducao {
+    max-width: none;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.mapa-representacao .consulta-introducao h3 {
+    max-width: 100%;
+    width: 100%;
+    margin-bottom: 6px;
+}
+
+.mapa-representacao #mapa-container {
+    margin: -20px auto 0;
+}
+
+.mapa-representacao #mapa-brasil {
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.mapa-representacao .observacao-mapa {
+    width: fit-content;
+    max-width: none;
+    margin: 14px auto 0;
+    color: var(--texto-suave);
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: normal;
+    text-align: center;
+}
+
+/* Área do mapa e painel de consultas */
+.area-consultas {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr);
+    gap: 36px;
+    align-items: center;
+    padding: 30px 0;
+}
+
+.area-consultas .mapa-representacao {
+    min-width: 0;
+    border-bottom: none;
+}
+
+.area-consultas .painel-consulta {
+    padding: 24px;
+    border-left: 1px solid var(--borda);
+}
+
+.indicador-total {
+    margin: 24px 0 30px;
+}
+
+.indicador-total span {
+    display: block;
+    color: var(--azul-marinho);
+    font-size: 42px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.indicador-total p {
+    color: var(--texto-suave);
+    font-size: 15px;
+    margin-top: 6px;
+}
+
+.busca-nome {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.busca-nome label {
+    font-weight: bold;
+}
+
+.busca-nome input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--borda);
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.busca-nome button,
+.consulta-completa button {
+    padding: 12px 16px;
+    border: none;
+    border-radius: 5px;
+    background: var(--azul-petroleo);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.consulta-completa {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--borda);
+}
+
+.consulta-completa p {
+    margin-bottom: 12px;
+    color: var(--texto-suave);
+}
+
+.consulta-completa button {
+    width: 100%;
+}
+
+@media (max-width: 750px) {
+    .area-consultas {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .area-consultas .painel-consulta {
+        border-left: none;
+        border-top: 1px solid var(--borda);
+        padding: 24px 0;
+    }
+}
+
+.pagina-introducao {
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+.metadados-consulta {
+    margin-top: 12px;
+    margin-bottom: 24px;
+    color: var(--texto-suave);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.metadados-consulta p {
+    margin: 2px 0;
+}
+
+/* Explicação sobre a eleição dos deputados */
+
+.explicacao-eleicao {
+    padding: 0 0 20px;
+    margin-top: 0;
+    border-bottom: 1px solid var(--borda);
+}
+
+.explicacao-eleicao .consulta-introducao {
+    max-width: 100%;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.explicacao-eleicao .consulta-introducao h3 {
+    margin-bottom: 20px;
+}
+
+.explicacao-eleicao .consulta-introducao p {
+    max-width: 100%;
+    margin-bottom: 16px;
+    color: var(--texto-suave);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   PERFIL INDIVIDUAL — CABEÇALHO
+   ========================================= */
+
+#perfil-deputado.perfil-cabecalho {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 28px;
+    align-items: start;
+    margin: 32px 0;
+    padding: 28px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+}
+
+#perfil-deputado .perfil-identificacao {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-width: 0;
+}
+
+#perfil-deputado .perfil-foto {
+    width: 150px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: var(--fundo);
+}
+
+#perfil-deputado .perfil-dados-principais {
+    min-width: 0;
+}
+
+#perfil-deputado .perfil-sobretitulo {
+    margin: 0 0 8px;
+    color: var(--verde-petroleo);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+#perfil-deputado .perfil-nome {
+    margin: 0 0 16px;
+    color: var(--azul-marinho);
+    font-size: 1.8rem;
+    line-height: 1.2;
+}
+
+#perfil-deputado .perfil-resumo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+}
+
+#perfil-deputado .perfil-resumo p {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+}
+
+#perfil-deputado .perfil-contato {
+    padding: 18px;
+    background: var(--fundo);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+#perfil-deputado .perfil-contato h2 {
+    margin: 0 0 12px;
+    color: var(--azul-marinho);
+    font-size: 1rem;
+}
+
+#perfil-deputado .perfil-contato p {
+    margin: 8px 0 0;
+    color: var(--texto);
+    font-size: 0.8rem;
+}
+
+#perfil-deputado .perfil-metadados {
+    grid-column: 1 / -1;
+    padding-top: 16px;
+    border-top: 1px solid var(--borda);
+}
+
+#perfil-deputado .perfil-metadados p {
+    margin: 5px 0;
+    color: var(--texto-suave);
+    font-size: 0.82rem;
+}
+
+#perfil-deputado .perfil-aviso-atualizacao {
+    line-height: 1.5;
+}
+
+/* Ajustes para telas menores */
+@media (max-width: 700px) {
+    #perfil-deputado.perfil-cabecalho {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    #perfil-deputado .perfil-identificacao {
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    #perfil-deputado .perfil-foto {
+        width: 105px;
+        height: 130px;
+        flex-shrink: 0;
+    }
+
+    #perfil-deputado .perfil-nome {
+        font-size: 1.4rem;
+    }
+
+    #perfil-deputado .perfil-contato {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #perfil-deputado .perfil-metadados {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 400px) {
+    #perfil-deputado .perfil-identificacao {
+        flex-direction: column;
+    }
+
+    #perfil-deputado .perfil-foto {
+        width: 120px;
+        height: 145px;
+    }
+}
+
+
+/* =========================================
+   PERFIL INDIVIDUAL — PROPOSIÇÕES
+   ========================================= */
+
+#proposicoes {
+    margin-top: 36px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    position: relative;
+    isolation: isolate;
+}
+
+#proposicoes::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background-color: #eaf0ee;
+}
+
+#proposicoes > p {
+    max-width: 760px;
+    line-height: 1.6;
+}
+
+#lista-proposicoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 22px;
+}
+
+#lista-proposicoes .card-proposicao {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 22px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+}
+
+#lista-proposicoes .proposicao-identificacao {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#lista-proposicoes .proposicao-tipo {
+    color: var(--verde-petroleo);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+#lista-proposicoes .proposicao-titulo {
+    margin: 0;
+    color: var(--azul-marinho);
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+#lista-proposicoes .proposicao-ementa {
+    margin: 0;
+    color: var(--texto);
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+
+#lista-proposicoes .proposicao-data {
+    margin: auto 0 0;
+    padding-top: 8px;
+    color: var(--texto-suave);
+    font-size: 0.85rem;
+}
+
+#lista-proposicoes .proposicao-link {
+    display: inline-block;
+    margin-top: 4px;
+    color: var(--azul-petroleo);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#lista-proposicoes .proposicao-link:hover {
+    text-decoration: underline;
+}
+
+#lista-proposicoes .proposicoes-paginacao {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+}
+
+#lista-proposicoes .proposicoes-contagem {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 0.88rem;
+}
+
+#lista-proposicoes .proposicoes-controles {
+    display: flex;
+    gap: 8px;
+}
+
+#lista-proposicoes .proposicoes-controles button {
+    padding: 9px 16px;
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    background: var(--branco);
+    color: var(--azul-marinho);
+    cursor: pointer;
+}
+
+#lista-proposicoes .proposicoes-controles button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+    #lista-proposicoes {
+        grid-template-columns: 1fr;
+    }
+
+    #lista-proposicoes .proposicoes-paginacao {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* Mapa de modalidades de proposições */
+
+#tipos-proposicoes {
+    margin-top: 0;
+}
+
+.mapa-instrucao {
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+#mapa-blocos-proposicoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.bloco-proposicao {
+    background-color: var(--azul-petroleo);
+    color: var(--branco);
+    border: 0;
+    border-radius: 8px;
+    padding: 16px;
+    min-height: 100px;
+    text-align: left;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    transition: background-color 0.2s ease;
+}
+
+.bloco-proposicao:hover {
+    background-color: var(--azul-marinho);
+}
+
+.bloco-proposicao:focus-visible {
+    outline: 3px solid var(--destaque);
+    outline-offset: 3px;
+}
+
+.bloco-proposicao strong {
+    display: block;
+    font-size: 1rem;
+    line-height: 1.35;
+    margin-bottom: 8px;
+}
+
+.bloco-proposicao span {
+    display: block;
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+@media (max-width: 600px) {
+    #mapa-blocos-proposicoes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .bloco-proposicao {
+        padding: 12px;
+        min-height: 90px;
+    }
+}
+
+/* Mapa dos principais temas */
+
+#mapa-temas-proposicoes {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 18px;
+}
+
+#mapa-temas-proposicoes svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+}
+
+@media (max-width: 600px) {
+    #mapa-temas-proposicoes {
+        grid-template-columns: 1fr;
+    }
+}
+
+#grafico-tipos-container {
+    position: relative;
+    width: 100%;
+}
+
+#etiqueta-tipo-proposicao {
+    position: absolute;
+    z-index: 10;
+    display: none;
+
+    background: var(--azul-marinho) !important;
+    color: var(--branco) !important;
+
+    padding: 8px 12px;
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: normal;
+
+    border-radius: 4px;
+    max-width: 280px;
+    width: max-content;
+
+    white-space: normal;
+    pointer-events: none;
+    box-shadow: none;
+}
+
+#grafico-tipos-proposicoes svg circle:focus {
+    outline: none;
+}
+
+#grafico-tipos-proposicoes svg circle:focus-visible {
+    stroke-width: 36;
+    filter: brightness(1.15);
+}
+
+#visualizacoes-proposicoes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+    margin-top: 24px;
+    align-items: start;
+}
+
+@media (max-width: 700px) {
+    #visualizacoes-proposicoes {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+}
+
+#grafico-tipos-proposicoes {
+    max-width: 280px;
+    margin: 20px auto 0;
+}
+
+#panorama-proposicoes {
+    margin-top: 38px;
+    padding: 32px 0;
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--borda);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#panorama-proposicoes > h3 {
+    color: var(--azul-marinho);
+    font-size: 25px;
+    margin-bottom: 16px;
+}
+#panorama-proposicoes > ul {
+    margin: 12px 0 24px;
+    padding-left: 22px;
+    color: var(--texto-suave);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+#panorama-proposicoes > ul li {
+    margin-bottom: 5px;
+}
+#total-proposicoes {
+    margin: 0 0 28px;
+    color: var(--azul-petroleo);
+    font-size: 20px;
+    font-weight: bold;
+}
+#visualizacoes-proposicoes section > h3 {
+    color: var(--azul-marinho);
+    font-size: 21px;
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+#visualizacoes-proposicoes section > p {
+    color: var(--texto-suave);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+#visualizacoes-proposicoes {
+    border-top: 1px solid var(--borda);
+    padding-top: 24px;
+}
+@media (max-width: 600px) {
+    #panorama-proposicoes {
+        padding: 20px 16px;
+    }
+}
+#mensagem-proposicoes {
+    margin: 24px 0 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--borda);
+    color: var(--texto-suave);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.acoes-proposicoes {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+    margin-bottom: 0;
+}
+
+#ver-todas-proposicoes {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--azul-marinho);
+    color: var(--branco);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#ver-todas-proposicoes:hover {
+    background-color: var(--azul-petroleo);
+}
+
+#lista-proposicoes {
+    display: none;
+}
+
+#perfil-deputado .perfil-resumo {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+#descricao-tipo-proposicao {
+    position: absolute;
+    right: 0;
+    bottom: -100;
+    max-width: 180px;
+    padding: 8px 10px;
+    background-color: #f4f6f5;
+    color: var(--texto);
+    font-size: 12px;
+    line-height: 1.4;
+    border-radius: 4px;
+    display: none;
 }

@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Conheça os deputados federais e entenda suas funções e responsabilidades."
+    >
+
+    <title>Deputados federais | Lupa Cidadã</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container">
+            <h1>Lupa Cidadã</h1>
+
+            <nav aria-label="Navegação principal">
+                <a href="index.html">Início</a>
+                <a href="#inicio">Deputados</a>
+                <a href="index.html#sobre">Sobre o projeto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="inicio" class="pagina-introducao">
+            <div class="container">
+
+                <p class="sobretitulo">CÂMARA DOS DEPUTADOS</p>
+
+                <h2>Conheça os deputados federais</h2>
+
+                <h3>O que eles fazem?</h3>
+
+                <div class="funcoes-deputados">
+
+                    <article>
+                        <h4>Criam e votam leis</h4>
+                        <p>
+                            Apresentam propostas de novas leis, discutem
+                            mudanças nas leis existentes e votam para
+                            decidir se elas devem ser aprovadas.
+                        </p>
+                    </article>
+
+                    <article>
+                        <h4>Representam a população</h4>
+                        <p>
+                            Levam ao debate na Câmara questões e necessidades
+                            das pessoas que vivem no país, por meio de
+                            propostas, discussões e decisões.
+                        </p>
+                    </article>
+
+                    <article>
+                        <h4>Fiscalizam o governo</h4>
+                        <p>
+                            Acompanham o trabalho do presidente da República
+                            e dos órgãos do governo, verificam como o dinheiro
+                            público está sendo utilizado e podem cobrar
+                            explicações dos responsáveis.
+                        </p>
+                    </article>
+
+                </div>
+
+                
+<div class="area-consultas">
+
+    <section class="mapa-representacao">
+        <div class="consulta-introducao">
+            <p class="sobretitulo">REPRESENTAÇÃO POR ESTADO</p>
+            <h3>Selecione um estado para consultar seus deputados federais.</h3>
+        </div>
+
+        <div id="mapa-container">
+            <div id="mapa-brasil">
+                <p>Carregando mapa do Brasil...</p>
+            </div>
+
+            <p class="observacao-mapa">
+                <strong>Sobre os números do mapa:</strong>
+                a distribuição apresentada é a válida para as eleições de 2026.
+            </p>
+
+            <div id="etiqueta-estado"></div>
+        </div>
+    </section>
+
+    <aside class="painel-consulta">
+
+        <p class="sobretitulo">CONSULTA DE DEPUTADOS</p>
+
+        <div class="indicador-total">
+            <span id="total-deputados">Carregando...</span>
+            <p>Deputados em exercício</p>
+        </div>
+
+        <div class="metadados-consulta">
+    <p id="fonte-dados"></p>
+    <p id="consulta-realizada"></p>
+</div>
+
+        <div class="busca-nome">
+            <label for="busca-nome">Buscar deputado pelo nome</label>
+            <input
+                type="search"
+                id="busca-nome"
+                placeholder="Digite o nome do deputado"
+            >
+            <button id="buscar-por-nome" type="button">
+                Buscar
+            </button>
+        </div>
+
+        <div class="consulta-completa">
+            <p>Prefere consultar toda a Câmara?</p>
+            <button id="ver-todos-deputados" type="button">
+                Ver todos os deputados
+            </button>
+        </div>
+
+    </aside>
+
+</div>
+
+<div class="consulta-deputados" id="explorar-deputados">
+
+    <p id="mensagem-deputados" aria-live="polite"></p>
+
+    <div id="lista-deputados" class="lista-deputados"></div>
+
+    <!-- Elementos mantidos para a integração com o mapa -->
+    <div hidden>
+        <select id="estado">
+            <option value="">Escolha um estado</option>
+            <option value="AC">Acre</option>
+            <option value="AL">Alagoas</option>
+            <option value="AP">Amapá</option>
+            <option value="AM">Amazonas</option>
+            <option value="BA">Bahia</option>
+            <option value="CE">Ceará</option>
+            <option value="DF">Distrito Federal</option>
+            <option value="ES">Espírito Santo</option>
+            <option value="GO">Goiás</option>
+            <option value="MA">Maranhão</option>
+            <option value="MT">Mato Grosso</option>
+            <option value="MS">Mato Grosso do Sul</option>
+            <option value="MG">Minas Gerais</option>
+            <option value="PA">Pará</option>
+            <option value="PB">Paraíba</option>
+            <option value="PR">Paraná</option>
+            <option value="PE">Pernambuco</option>
+            <option value="PI">Piauí</option>
+            <option value="RJ">Rio de Janeiro</option>
+            <option value="RN">Rio Grande do Norte</option>
+            <option value="RS">Rio Grande do Sul</option>
+            <option value="RO">Rondônia</option>
+            <option value="RR">Roraima</option>
+            <option value="SC">Santa Catarina</option>
+            <option value="SP">São Paulo</option>
+            <option value="SE">Sergipe</option>
+            <option value="TO">Tocantins</option>
+        </select>
+
+        <button id="buscar-deputados" type="button">
+            Buscar deputados
+        </button>
+    </div>
+
+</div>
+</div>
+
+</section>
+
+<section class="explicacao-eleicao">
+    <div class="container">
+        <div class="consulta-introducao">
+        <h3>Como funciona a eleição dos deputados federais?</h3>
+
+        <p>
+            <strong>Cada estado tem uma quantidade própria de vagas,</strong> definida
+            proporcionalmente ao tamanho de sua população.<br> 
+            A Constituição estabelece um mínimo de 8 e um máximo de 70 deputados por estado.
+        </p>
+
+        <p>
+            Na eleição, os votos ajudam a definir quantas vagas cada partido
+            ou federação terá. <br>
+            Depois, essas vagas são ocupadas pelos candidatos
+            mais votados dentro de cada grupo, respeitadas as regras eleitorais.
+        </p>
+
+        <p>
+            Isso significa que a eleição de um candidato <strong>não depende só dos
+            votos recebidos por ele, mas também do resultado de seu partido</strong>
+            ou federação.
+        </p>
+        </div>
+    </div>
+</section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <p>
+                Lupa Cidadã — A política é pública.
+                O entendimento também deveria ser.
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="mapa-brasil.js"></script>
+
+</body>
+</html>
