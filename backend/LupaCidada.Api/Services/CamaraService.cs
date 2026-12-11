@@ -632,16 +632,9 @@ foreach (var conteudoArquivo in conteudosArquivos)
     }
 }
 
-Console.WriteLine("ENTROU NO PROCESSAMENTO DOS VOTOS");
-
     votos = votos
     .OrderByDescending(v => v.DataHoraVoto ?? DateTime.MinValue)
     .ToList();
-
-    Console.WriteLine(
-    "Tipos de voto encontrados: " +
-    string.Join(", ", votos.Select(v => v.Voto).Distinct().OrderBy(v => v))
-);
 
 return (votos, consultadoEm);
 }
