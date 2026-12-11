@@ -94,6 +94,28 @@ app.MapGet("/api/deputados/{id:int}", async (
     }
 });
 
+app.MapGet("/api/deputados/situacoes", async (
+    CamaraService camaraService) =>
+{
+    try
+    {
+        var situacoes =
+            await camaraService.BuscarSituacoesDeputadoAsync();
+
+        return Results.Ok(new
+        {
+            fonte = "Câmara dos Deputados",
+            dados = situacoes
+        });
+    }
+    catch (HttpRequestException)
+    {
+        return Results.Problem(
+            "Não foi possível consultar as situações parlamentares na Câmara."
+        );
+    }
+});
+
 // Proposições do deputado
 app.MapGet("/api/deputados/{id:int}/proposicoes", async (
     int id,

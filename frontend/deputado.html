@@ -13,22 +13,17 @@
 <body>
 
     <header class="header">
-        <div class="container">
-            <a href="index.html" class="logo">Lupa Cidadã</a>
+    <div class="container">
+        <h1>Lupa Cidadã</h1>
 
-            <nav>
-                <a href="index.html">Início</a>
-                <a href="index.html#deputados">Deputados</a>
-                <a href="index.html#sobre">Sobre</a>
-            </nav>
-        </div>
-    </header>
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="deputados.html">Deputados</a>
+        </nav>
+    </div>
+</header>
 
     <main class="container">
-
-        <a href="index.html#deputados" class="voltar">
-            ← Voltar para deputados
-        </a>
 
         <section id="perfil-deputado" class="perfil-deputado">
             <p>Carregando informações do parlamentar...</p>
@@ -41,7 +36,7 @@
 
 <p>
     Proposições são propostas que tramitam na Câmara dos Deputados.
-    O deputado pode participar delas de três formas:
+    <br>O deputado pode participar delas de três formas:
 </p>
 
 <ul>
@@ -49,6 +44,8 @@
     <br><strong>Como signatário:</strong> quando assina a proposta junto com o autor, demonstrando apoio.</li>
     <br><strong>Como relator:</strong> quando analisa a proposta e apresenta sua opinião sobre ela.</li>
 </ul>
+</div>
+
 </div>
     
 <div id="panorama-proposicoes">
@@ -66,7 +63,14 @@
     Veja os oito assuntos mais frequentes nas proposições das quais o deputado participa. Quanto maior o bloco, maior o número de proposições sobre o tema.
 </p>
 
-            <div id="mapa-temas-proposicoes"></div>
+            <div id="carregamento-mapa-temas">
+    <p>Buscando proposições na Câmara dos Deputados...</p>
+    <div class="barra-carregamento">
+        <span></span>
+    </div>
+</div>
+
+<div id="mapa-temas-proposicoes"></div>
 
         </section>
 
@@ -94,19 +98,20 @@
 
 </div>
 
-<div class="acoes-proposicoes">
+<div class="acoes-proposicoes" style="display: none;">
     <button id="ver-todas-proposicoes" type="button">
         Ver todas as proposições
     </button>
 </div>
 
-<p id="mensagem-proposicoes">Carregando proposições...</p>
+<p id="mensagem-proposicoes"></p>
 
 <div id="lista-proposicoes"></div>
 </section>
 
 
 <section id="votacoes">
+    <p class="sobretitulo">ATUAÇÃO PARLAMENTAR</p>
     <h2>Votações</h2>
 
     <p>
@@ -124,43 +129,32 @@
             estão distribuídos.
         </p>
 
-        <div id="indicadores-votacoes"></div>
+        <div id="indicadores-votacoes">
+    <div class="acoes-votacoes" style="display: none;">
+        <a href="votacoes.html" class="botao-votacoes">
+            Ver todas as votações
+        </a>
+    </div>
+</div>
 
         <p id="explicacao-votacoes">
             Aguardando os dados para apresentar o panorama.
         </p>
     </div>
 
-    <p>
-        <strong>Importante:</strong> nem toda votação registra
-        individualmente como cada deputado votou. Por isso,
-        a ausência de um registro não significa necessariamente
-        que o parlamentar esteve ausente ou deixou de votar.
-    </p>
-
-    <div class="acoes-votacoes">
-    <a href="votacoes.html" class="botao-votacoes">
-        Ver todas as votações
-    </a>
 </div>
 </section>
 
 
-        <section id="participacao">
-    <h2>Participação na Câmara</h2>
+    <section id="participacao">
+        <p class="sobretitulo">ATUAÇÃO PARLAMENTAR</p>
+        <h2>Participação na Câmara</h2>
 
     <p>
         Veja em quais órgãos e frentes parlamentares o deputado tem
         participação registrada na Câmara dos Deputados.
     </p>
 
-    <p class="observacao-participacao">
-    Os dados apresentam os órgãos e as frentes parlamentares
-    registrados na consulta à Câmara dos Deputados. As frentes
-    podem ter sido criadas em diferentes legislaturas.
-    </p>
-
-    
 <div id="panorama-orgaos" class="participacao-grupo">
     <h3>Órgãos da Câmara</h3>
     <div id="indicadores-orgaos"></div>
@@ -182,12 +176,20 @@
         </a>
     </div>
 </div>
+
+<p class="observacao-participacao">
+    Os dados apresentam os órgãos e as frentes parlamentares
+    registrados na consulta à Câmara dos Deputados. As frentes
+    podem ter sido criadas em diferentes legislaturas.
+    </p>
+
 </section>
 
 
         
 
 <section id="despesas">
+    <p class="sobretitulo">ATUAÇÃO PARLAMENTAR</p>
     <h2>Despesas parlamentares</h2>
 
     <p>
@@ -204,10 +206,10 @@
         <h3>Panorama das despesas</h3>
         <div id="resumo-despesas"></div>
         <p class="observacao-periodo-despesas">
-    O intervalo corresponde aos documentos encontrados na consulta
-    à Câmara dos Deputados. A ausência de registros anteriores
-    não significa necessariamente que não houve despesas nesses períodos.
-</p>
+        O intervalo corresponde aos documentos encontrados na consulta
+        à Câmara dos Deputados. A ausência de registros anteriores
+        não significa necessariamente que não houve despesas nesses períodos.
+        </p>
     </div>
 
     <div id="categorias-despesas">

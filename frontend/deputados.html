@@ -22,10 +22,9 @@
             <h1>Lupa Cidadã</h1>
 
             <nav aria-label="Navegação principal">
-                <a href="index.html">Início</a>
-                <a href="#inicio">Deputados</a>
-                <a href="index.html#sobre">Sobre o projeto</a>
-            </nav>
+    <a href="index.html">Início</a>
+    <a href="#eleicoes">Eleições</a>
+</nav>
         </div>
     </header>
 
@@ -104,6 +103,12 @@
             <p>Deputados em exercício</p>
         </div>
 
+        <div id="indicador-carregamento" hidden>
+    <div class="barra-carregamento">
+        <span></span>
+    </div>
+</div>
+
         <div class="metadados-consulta">
     <p id="fonte-dados"></p>
     <p id="consulta-realizada"></p>
@@ -181,7 +186,7 @@
 
 </section>
 
-<section class="explicacao-eleicao">
+<section id="eleicoes" class="explicacao-eleicao">
     <div class="container">
         <div class="consulta-introducao">
         <h3>Como funciona a eleição dos deputados federais?</h3>

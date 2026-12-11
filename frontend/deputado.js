@@ -278,9 +278,6 @@ function exibirSobreMandato(deputado) {
 
 
 async function carregarProposicoes() {
-    console.time("Carregamento dos temas");
-    mensagemProposicoes.textContent =
-        "Buscando proposições na Câmara dos Deputados...";
 
     listaProposicoes.innerHTML = "";
 
@@ -305,7 +302,7 @@ async function carregarProposicoes() {
         const dataConsulta = new Date(resultado.consultadoEm);
 
 const informacaoHorario = !Number.isNaN(dataConsulta.getTime())
-    ? `Última consulta do sistema: ${dataConsulta.toLocaleString("pt-BR")}. Esse horário indica quando o Lupa Cidadã consultou os registros, não a data de atualização de cada proposição.`
+    ? `Última consulta do sistema: ${dataConsulta.toLocaleString("pt-BR")}. \nEsse horário indica quando o Lupa Cidadã consultou os registros, não a data de atualização de cada proposição.`
     : "Horário da consulta indisponível.";
 
 mensagemProposicoes.textContent =
@@ -313,15 +310,28 @@ mensagemProposicoes.textContent =
     `Fonte: ${resultado.fonte}. ` +
     informacaoHorario;
 
-    } catch (erro) {
+        } catch (erro) {
         console.error(erro);
 
         listaProposicoes.innerHTML = "";
 
         mensagemProposicoes.textContent =
             "Não foi possível carregar as proposições. Tente novamente.";
+
+    } finally {
+
+    document.getElementById(
+        "carregamento-mapa-temas"
+    ).hidden = true;
     }
-    console.timeEnd("Carregamento dos temas");
+
+    const acoesProposicoes = document.querySelector(
+    "#proposicoes .acoes-proposicoes"
+    );
+
+if (acoesProposicoes) {
+    acoesProposicoes.style.display = "flex";
+    }
 }
 
 
@@ -649,181 +659,148 @@ bloco.appendChild(barraContainer);
 }
 
 function explicarTipoProposicao(nome) {
-    const explicacoes = {
-        "Requerimento de Retirada de Pauta":
-            "Pedido para adiar a discussão ou votação de uma proposta.",
+   const explicacoes = {
+    "Requerimento de Retirada de Pauta":
+        "Pedido para retirar uma proposta da pauta de discussão ou votação.",
 
-        "Requerimento de Votação pelo Processo Nominal":
-            "Pedido para registrar o voto de cada deputado.",
+    "Requerimento de Votação pelo Processo Nominal":
+        "Pedido para que o voto de cada deputado seja registrado individualmente.",
 
-        "Votação Nominal do Requerimento de Retirada de Matéria da Ordem do Dia":
-            "Votação para decidir se uma proposta sai da pauta.",
+    "Votação Nominal do Requerimento de Retirada de Matéria da Ordem do Dia":
+        "Votação para decidir se uma proposta será retirada da pauta de discussão ou votação.",
 
-        "Requerimento de Informação":
-            "Pedido de informações a órgãos ou autoridades públicas.",
+    "Requerimento de Informação":
+        "Pedido formal para que órgãos ou autoridades públicas forneçam informações.",
 
-        "Projeto de Lei":
-            "Proposta para criar ou mudar uma lei.",
+    "Projeto de Lei":
+        "Proposta para criar uma lei nova ou alterar uma lei que já existe.",
 
-        "Requerimento de Audiência Pública":
-            "Pedido para reunir especialistas e interessados para discutir um assunto.",
+    "Requerimento de Audiência Pública":
+        "Pedido para realizar um debate com especialistas, autoridades e pessoas interessadas em determinado assunto.",
 
-        "Requerimento de Sessão Solene":
-            "Pedido para realizar uma sessão especial sobre um tema ou homenagem.",
+    "Requerimento de Sessão Solene":
+        "Pedido para realizar uma sessão especial em homenagem a pessoas, instituições ou acontecimentos.",
 
-        "Projeto de Decreto Legislativo de Sustação de Atos Normativos do Poder Executivo":
-            "Proposta para suspender uma regra criada pelo Poder Executivo.",
+    "Projeto de Decreto Legislativo de Sustação de Atos Normativos do Poder Executivo":
+        "Proposta para suspender os efeitos de uma norma criada pelo Poder Executivo, em situações previstas na Constituição.",
 
-        "Requerimento de Adiamento da Discussão":
-            "Pedido para deixar a discussão de uma proposta para outro momento.",
+    "Requerimento de Adiamento da Discussão":
+        "Pedido para deixar a discussão de uma proposta para outro momento.",
 
-        "Requerimento de Adiamento da Votação":
-            "Pedido para deixar a votação de uma proposta para outro momento.",
+    "Requerimento de Adiamento da Votação":
+        "Pedido para deixar a votação de uma proposta para outro momento.",
 
-        "Emenda na Comissão":
-            "Proposta para alterar um projeto durante sua análise na comissão.",
+    "Emenda na Comissão":
+        "Proposta para acrescentar, retirar ou modificar partes de um projeto durante sua análise em uma comissão.",
 
-        "Proposta de Emenda à Constituição":
-            "Proposta para mudar a Constituição.",
+    "Proposta de Emenda à Constituição":
+        "Proposta para modificar o texto da Constituição Federal.",
 
-        "Projeto de Lei Complementar":
-            "Proposta de lei sobre assuntos que a Constituição reserva à lei complementar.",
+    "Projeto de Lei Complementar":
+        "Proposta de lei sobre assuntos que a Constituição determina que sejam regulamentados por lei complementar.",
 
-        "Indicação":
-            "Sugestão de uma providência ao poder público.",
+    "Indicação":
+        "Sugestão apresentada por um deputado para que o poder público tome determinada providência.",
 
-        "Projeto de Resolução":
-            "Proposta para alterar regras e assuntos internos da Câmara.",
+    "Projeto de Resolução":
+        "Proposta para estabelecer ou modificar regras sobre o funcionamento e os assuntos internos da Câmara dos Deputados.",
 
-                    "Requerimento de Convocação de Ministro de Estado no Plenário (art. 50, CF)":
-            "Pedido para que um ministro preste esclarecimentos aos deputados.",
+    "Requerimento de Convocação de Ministro de Estado no Plenário (art. 50, CF)":
+        "Pedido para que um ministro compareça à Câmara e preste esclarecimentos aos deputados.",
 
-        "Requerimento de Inversão de Pauta":
-            "Pedido para mudar a ordem de análise das propostas.",
+    "Requerimento de Inversão de Pauta":
+        "Pedido para alterar a ordem em que as propostas serão analisadas ou votadas.",
 
-        "Requerimento de Urgência (Art. 155 do RICD)":
-            "Pedido para acelerar a análise de uma proposta.",
+    "Requerimento de Urgência (Art. 155 do RICD)":
+        "Pedido para acelerar a tramitação de uma proposta, permitindo que ela seja analisada com prioridade.",
 
-        "Requerimento de Moção":
-            "Pedido para que a Câmara manifeste uma posição sobre determinado assunto.",
+    "Requerimento de Moção":
+        "Pedido para que a Câmara manifeste oficialmente uma posição sobre determinado assunto.",
 
-        "Requerimento de Constituição de Comissão Externa":
-            "Pedido para criar um grupo de deputados que acompanhe um assunto fora da Câmara.",
+    "Requerimento de Constituição de Comissão Externa":
+        "Pedido para criar um grupo de deputados que acompanhe ou investigue determinado assunto fora da Câmara.",
 
-        "Requerimento de Convocação de Autoridade":
-            "Pedido para que uma autoridade preste esclarecimentos aos deputados.",
+    "Requerimento de Convocação de Autoridade":
+        "Pedido para que uma autoridade compareça à Câmara e preste esclarecimentos aos deputados.",
 
-        "Requerimento de Inclusão de Matéria na Ordem do Dia":
-            "Pedido para incluir uma proposta na pauta de votação.",
+    "Requerimento de Inclusão de Matéria na Ordem do Dia":
+        "Pedido para incluir uma proposta na pauta de análise ou votação.",
 
-        "Requerimento de Instituição de CPI":
-            "Pedido para criar uma comissão parlamentar de inquérito.",
+    "Requerimento de Instituição de CPI":
+        "Pedido para criar uma Comissão Parlamentar de Inquérito (CPI), que investiga determinado fato.",
 
-        "Requerimento de Retirada de Proposição de Iniciativa Individual":
-            "Pedido para retirar uma proposta apresentada por um deputado.",
+    "Requerimento de Retirada de Proposição de Iniciativa Individual":
+        "Pedido para retirar uma proposta apresentada por um deputado.",
 
-        "Requerimento de Retirada de Proposição de Iniciativa Coletiva":
-            "Pedido para retirar uma proposta apresentada em conjunto.",
+    "Requerimento de Retirada de Proposição de Iniciativa Coletiva":
+        "Pedido para retirar uma proposta apresentada em conjunto por vários autores.",
 
-        "Requerimento de Apensação":
-            "Pedido para juntar propostas que tratam de assuntos semelhantes.",
+    "Requerimento de Apensação":
+        "Pedido para juntar propostas que tratam de assuntos semelhantes ou relacionados, permitindo que tramitem em conjunto.",
 
-        "Requerimento de Desapensação":
-            "Pedido para separar propostas que tramitam juntas.",
+    "Requerimento de Desapensação":
+        "Pedido para separar propostas que estavam tramitando em conjunto.",
 
-        "Proposta de Fiscalização e Controle":
-            "Proposta para fiscalizar ações e gastos do poder público.",
+    "Proposta de Fiscalização e Controle":
+        "Proposta para fiscalizar e acompanhar ações, programas e gastos do poder público.",
 
-                    "Requerimento de Convocação de Ministro de Estado na Comissão (art. 50, CF)":
-            "Pedido para que um ministro preste esclarecimentos em uma comissão.",
+    "Requerimento de Convocação de Ministro de Estado na Comissão (art. 50, CF)":
+        "Pedido para que um ministro compareça a uma comissão da Câmara e preste esclarecimentos.",
 
-        "Requerimento de Requisição de Informação e Documentação em CPI (art. 58, §3º, CF)":
-            "Pedido para que uma CPI receba informações e documentos.",
+    "Requerimento de Requisição de Informação e Documentação em CPI (art. 58, §3º, CF)":
+        "Pedido para que uma CPI obtenha informações e documentos necessários à investigação.",
 
-        "Requerimento para realização ou participação em Seminário, Visita Técnica ou outro Evento":
-            "Pedido para realizar ou participar de um evento sobre determinado assunto.",
+    "Requerimento para realização ou participação em Seminário, Visita Técnica ou outro Evento":
+        "Pedido para realizar ou participar de um evento relacionado a determinado assunto.",
 
-        "Requerimento para envio de ofício solicitando informações":
-            "Pedido para enviar uma solicitação oficial de informações.",
+    "Requerimento para envio de ofício solicitando informações":
+        "Pedido para enviar um documento oficial a uma autoridade ou órgão público solicitando informações.",
 
-        "Requerimento de Convocação em CPI (art. 58, §3º, CF)":
-            "Pedido para convocar alguém a prestar esclarecimentos em uma CPI.",
+    "Requerimento de Convocação em CPI (art. 58, §3º, CF)":
+        "Pedido para convocar uma pessoa a prestar esclarecimentos durante uma investigação parlamentar.",
 
-        "Requerimento de Redistribuição":
-            "Pedido para encaminhar uma proposta a outra comissão.",
+    "Requerimento de Redistribuição":
+        "Pedido para encaminhar uma proposta para análise de outra comissão da Câmara.",
 
-        "Requerimento de Inclusão de Matéria na Ordem do Dia para Apreciação Imediata":
-            "Pedido para incluir uma proposta na pauta para análise imediata.",
+    "Requerimento de Inclusão de Matéria na Ordem do Dia para Apreciação Imediata":
+        "Pedido para incluir uma proposta na pauta para que seja analisada imediatamente.",
 
-        "Requerimento de Inclusão de Matéria na Ordem do Dia para Apreciação Imediata na Comissão":
-            "Pedido para analisar uma proposta imediatamente em uma comissão.",
+    "Requerimento de Inclusão de Matéria na Ordem do Dia para Apreciação Imediata na Comissão":
+        "Pedido para que uma proposta seja incluída imediatamente na pauta de uma comissão.",
 
-        "Requerimento de Encerramento de Discussão em Comissão":
-            "Pedido para encerrar a discussão de uma proposta na comissão.",
+    "Requerimento de Encerramento de Discussão em Comissão":
+        "Pedido para encerrar o debate sobre uma proposta em uma comissão.",
 
-        "Requerimento de Prejudicialidade":
-            "Pedido para reconhecer que uma proposta perdeu a finalidade ou não precisa mais ser analisada.",
+    "Requerimento de Prejudicialidade":
+        "Pedido para reconhecer que uma proposta perdeu a necessidade de análise, por exemplo, porque o assunto já foi resolvido.",
 
-        "Requerimento de Retirada de Proposição de Iniciativa Individual":
-            "Pedido para retirar uma proposta apresentada por um deputado.",
+    "Requerimento de Inclusão ou Retirada de Assinatura em Proposição de Iniciativa Individual":
+        "Pedido para incluir ou retirar a assinatura de um deputado em uma proposta.",
 
-                    "Requerimento de Inclusão ou Retirada de Assinatura em Proposição de Iniciativa Individual":
-            "Pedido para incluir ou retirar a assinatura de um deputado em uma proposta.",
+    "Requerimento de Inclusão ou Retirada de Assinatura em Proposição de Iniciativa Coletiva":
+        "Pedido para incluir ou retirar a assinatura de um parlamentar em uma proposta apresentada em conjunto.",
 
-        "Requerimento de Inclusão ou Retirada de Assinatura em Proposição de Iniciativa Coletiva":
-            "Pedido para incluir ou retirar uma assinatura em uma proposta coletiva.",
+    "Requerimento de Voto de regozijo ou louvor":
+        "Pedido para registrar oficialmente uma manifestação de reconhecimento ou elogio.",
 
-        "Requerimento de Voto de regozijo ou louvor":
-            "Pedido para registrar uma manifestação de reconhecimento ou elogio.",
+    "Requerimento de Voto de pesar":
+        "Pedido para que a Câmara manifeste solidariedade pela morte de uma pessoa.",
 
-        "Requerimento de Voto de pesar":
-            "Pedido para manifestar solidariedade pela morte de alguém.",
+    "Requerimento de Transformação de Sessão Plenária em Comissão Geral":
+        "Pedido para transformar uma sessão do Plenário em um debate sobre assunto relevante, com participação de convidados.",
 
-        "Requerimento de Transformação de Sessão Plenária em Comissão Geral":
-            "Pedido para transformar uma sessão em debate com convidados.",
+    "Requerimento de Quebra de Interstício para Inclusão de Matéria na Ordem do Dia":
+        "Pedido para dispensar um prazo regimental e permitir que uma proposta seja incluída na pauta antes do tempo previsto.",
 
-        "Requerimento de Quebra de Interstício para Inclusão de Matéria na Ordem do Dia":
-            "Pedido para dispensar um prazo e incluir uma proposta na pauta.",
+    "Requerimento de Retirada de Tramitação de RPD e DTQs":
+        "Pedido para retirar da tramitação pedidos de retirada de pauta e solicitações para votar separadamente partes de uma proposta.",
 
-        "Requerimento de Retirada de Tramitação de RPD e DTQs":
-            "Pedido para retirar requerimentos ou destaques que estão em tramitação.",
+        "Requerimento de Registro de Frente Parlamentar na Câmara dos Deputados":
+    "Pedido para registrar oficialmente uma frente parlamentar na Câmara dos Deputados. Essas frentes reúnem parlamentares interessados em defender ou discutir um tema específico.",
+};
 
-        "Requerimento de Sessão Solene":
-            "Pedido para realizar uma sessão especial sobre um tema ou homenagem.",
-
-        "Requerimento de Urgência (Art. 155 do RICD)":
-            "Pedido para acelerar a análise de uma proposta.",
-
-                    "Requerimento de Inclusão ou Retirada de Assinatura em Proposição de Iniciativa Individual":
-            "Pedido para incluir ou retirar a assinatura de um deputado em uma proposta.",
-
-        "Requerimento de Inclusão ou Retirada de Assinatura em Proposição de Iniciativa Coletiva":
-            "Pedido para incluir ou retirar uma assinatura em uma proposta coletiva.",
-
-        "Requerimento de Voto de regozijo ou louvor":
-            "Pedido para registrar uma manifestação de reconhecimento ou elogio.",
-
-        "Requerimento de Voto de pesar":
-            "Pedido para manifestar solidariedade pela morte de alguém.",
-
-        "Requerimento de Transformação de Sessão Plenária em Comissão Geral":
-            "Pedido para transformar uma sessão em debate com convidados.",
-
-        "Requerimento de Quebra de Interstício para Inclusão de Matéria na Ordem do Dia":
-            "Pedido para dispensar um prazo e incluir uma proposta na pauta.",
-
-        "Requerimento de Retirada de Tramitação de RPD e DTQs":
-            "Pedido para retirar requerimentos ou destaques que estão em tramitação.",
-
-        "Requerimento de Sessão Solene":
-            "Pedido para realizar uma sessão especial sobre um tema ou homenagem.",
-
-        "Requerimento de Urgência (Art. 155 do RICD)":
-            "Pedido para acelerar a análise de uma proposta."
-    };
-
-    return explicacoes[nome?.trim()] ||
-        "Proposta ou pedido apresentado à Câmara dos Deputados.";
+return explicacoes[nome?.trim()] ||
+    "Tipo de proposição registrado na Câmara dos Deputados. Consulte os detalhes na fonte oficial para saber mais sobre seu conteúdo.";
 }
 
 async function exibirProposicoes(proposicoes, exibirLista = true) {
@@ -1030,6 +1007,34 @@ circulo.addEventListener("mouseleave", () => {
 
 grafico.appendChild(circulo);
 
+// Exibir sigla nas fatias maiores
+if (percentual >= 8) {
+    const angulo = (
+        (deslocamento + comprimento / 2) /
+        circunferencia
+    ) * 2 * Math.PI - Math.PI / 2;
+
+    const raioTexto = 78;
+    const x = 110 + raioTexto * Math.cos(angulo);
+    const y = 110 + raioTexto * Math.sin(angulo);
+
+    const sigla = document.createElementNS(
+        svgNS,
+        "text"
+    );
+
+    sigla.setAttribute("x", x);
+    sigla.setAttribute("y", y);
+    sigla.setAttribute("fill", "#ffffff");
+    sigla.setAttribute("font-size", "9");
+    sigla.setAttribute("font-weight", "bold");
+    sigla.setAttribute("text-anchor", "middle");
+    sigla.setAttribute("dominant-baseline", "middle");
+    sigla.textContent = item.sigla;
+
+    grafico.appendChild(sigla);
+}
+
 deslocamento += comprimento;
 });
 
@@ -1227,8 +1232,10 @@ if (!exibirLista) {
 async function carregarVotacoes() {
     const explicacao = document.getElementById("explicacao-votacoes");
 
-    explicacao.textContent =
-        "Buscando registros de votação na Câmara dos Deputados...";
+    explicacao.innerHTML = `
+    <p>Buscando registros de votação na Câmara dos Deputados...</p>
+    <div class="barra-carregamento"></div>
+`;
 
     try {
         const resposta = await fetch(
@@ -1250,13 +1257,23 @@ async function carregarVotacoes() {
             `${resultado.totalDeVotos} registros individuais encontrados. ` +
             `Fonte: ${resultado.fonte}. ` +
             `Última consulta: ${dataConsulta.toLocaleString("pt-BR")}. ` +
-            "Nem todas as votações registram individualmente o voto de cada parlamentar.";
+            "\nNem todas as votações registram individualmente o voto de cada parlamentar. Por isso, a ausência de um registro não significa necessariamente que o parlamentar esteve ausente ou deixou de votar.";
             
     } catch (erro) {
         console.error(erro);
 
         explicacao.textContent =
             "Não foi possível carregar o panorama das votações. Tente novamente.";
+    }
+
+    finally {
+    const acoesVotacoes = document.querySelector(
+        "#indicadores-votacoes .acoes-votacoes"
+    );
+
+    if (acoesVotacoes) {
+        acoesVotacoes.style.display = "flex";
+        }
     }
 }
 
@@ -1318,6 +1335,7 @@ function renderizarPanoramaVotacoes(votacoes) {
         }
     ];
 
+    const botaoVotacoes = indicadores.querySelector(".acoes-votacoes");
     indicadores.innerHTML = "";
 
     dados.forEach(item => {
@@ -1340,9 +1358,12 @@ function renderizarPanoramaVotacoes(votacoes) {
         indicadores.appendChild(cartao);
     });
 
-    document.getElementById("explicacao-votacoes").textContent =
+    indicadores.appendChild(botaoVotacoes);
+
+    document.getElementById("explicacao-votacoes").innerHTML =
     "Período considerado: 2019 a 2026. " +
-    "Os indicadores representam os registros individuais encontrados nos arquivos anuais da Câmara dos Deputados. " +
+    "Os indicadores representam os registros individuais encontrados nos arquivos anuais da Câmara dos Deputados." +
+    "<br><br>" +
     "Nem todas as votações registram individualmente o voto de cada parlamentar.";
 }
 
@@ -1527,7 +1548,7 @@ async function carregarDespesas() {
                 valor: formatarMoeda(resultado.totalDocumentos)
             },
             {
-                titulo: "Total de glosas",
+                titulo: "Total de glosas*",
                 valor: formatarMoeda(resultado.totalGlosas)
             },
             {
@@ -1564,7 +1585,7 @@ async function carregarDespesas() {
         // Explicação sobre glosas
         const explicacao = document.createElement("p");
         explicacao.textContent =
-            "Glosa é um valor de despesa questionado ou não reconhecido para reembolso. Esse registro, isoladamente, não comprova irregularidade.";
+            "*Glosa é um valor de despesa questionado ou não reconhecido para reembolso. Esse registro, isoladamente, não comprova irregularidade.";
 
         resumo.appendChild(explicacao);
 
@@ -1806,8 +1827,20 @@ async function carregarParticipacao() {
             respostaFrentes.json()
         ]);
 
-        console.log("ÓRGÃOS RECEBIDOS:", resultadoOrgaos.dados);
-        console.log("TOTAL DE REGISTROS:", resultadoOrgaos.dados?.length);
+        const horarioConsulta =
+    resultadoOrgaos.consultadoEm ||
+    resultadoFrentes.consultadoEm;
+
+const dataConsulta = horarioConsulta
+    ? new Date(horarioConsulta).toLocaleString("pt-BR")
+    : "Não informado";
+
+document.querySelector(".observacao-participacao").innerHTML =
+    "Os dados apresentam os órgãos e as frentes parlamentares " +
+    "registrados na consulta à Câmara dos Deputados. As frentes " +
+    "podem ter sido criadas em diferentes legislaturas." +
+    "<br><br>" +
+    `Fonte: Câmara dos Deputados. Última consulta: ${dataConsulta}.`;
 
         // Considera somente vínculos de órgãos vigentes.
         const hoje = new Date();
@@ -1850,6 +1883,7 @@ const funcoes = [
     { nome: "Coordenadores", quantidade: coordenadores }
 ];
 
+
 indicadoresOrgaos.innerHTML = `
     <div class="resumo-orgaos">
         <div class="total-orgaos">
@@ -1860,26 +1894,33 @@ indicadoresOrgaos.innerHTML = `
         <div class="distribuicao-funcoes">
             <h4>Funções registradas</h4>
 
-            ${funcoes.map(funcao => {
-                const percentual = totalFuncoes > 0
-                    ? (funcao.quantidade / totalFuncoes) * 100
-                    : 0;
+            <div class="funcoes-orgaos">
+                <div class="funcao-orgao">
+                    <strong>${titulares}</strong>
+                    <span>Titular</span>
+                </div>
 
-                return `
-                    <div class="linha-funcao">
-                        <div class="rotulo-funcao">
-                            <span>${funcao.nome}</span>
-                            <strong>${funcao.quantidade}</strong>
-                        </div>
-                        <div class="barra-funcao">
-                            <span style="width: ${percentual}%"></span>
-                        </div>
-                    </div>
-                `;
-            }).join("")}
+                <div class="funcao-orgao">
+                    <strong>${suplentes}</strong>
+                    <span>Suplente</span>
+                </div>
+
+                <div class="funcao-orgao">
+                    <strong>${coordenadores}</strong>
+                    <span>Coordenador</span>
+                </div>
+            </div>
+            <p class="explicacao-funcoes">
+            <strong>Titular:</strong> membro efetivo do órgão.
+            <br>
+            <strong>Suplente:</strong> substitui o titular em suas ausências ou impedimentos.
+            <br>
+            <strong>Coordenador:</strong> responsável por coordenar os trabalhos do órgão.
+            </p>
         </div>
     </div>
 `;
+
 
 
         // Considera todas as frentes parlamentares retornadas pela Câmara.
@@ -1896,43 +1937,33 @@ indicadoresOrgaos.innerHTML = `
          todasAsFrentes.map(frente => frente.id)
         ).size;
 
-        const selecaoFrentes = [
-    { id: 55688, tema: "Educação" },
-    { id: 55695, tema: "Infraestrutura e transporte" },
-    { id: 55662, tema: "Saúde" },
-    { id: 55605, tema: "Energia e meio ambiente" },
-    { id: 55645, tema: "Trabalho e renda" },
-    { id: 55580, tema: "Direitos sociais" }
-];
-
-const frentesSelecionadas = selecaoFrentes
-    .map(selecao => {
-        const frente = todasAsFrentes.find(
-            item => Number(item.id) === selecao.id
-        );
-
-        return frente
-            ? { ...selecao, titulo: frente.titulo }
-            : null;
-    })
-    .filter(Boolean);
+        const frentesSelecionadas = [...todasAsFrentes]
+    .sort(() => Math.random() - 0.5)
+    .slice(0, 6);
 
 indicadoresFrentes.innerHTML = `
-    <article class="indicador-participacao">
-        <h4>Frentes parlamentares</h4>
-        <strong>${totalFrentes}</strong>
+    <div class="resumo-frentes">
+        <div class="total-frentes">
+            <strong>${totalFrentes}</strong>
+<span class="texto-total-frentes">
+    frentes parlamentares com participação registrada
+</span>
+        </div>
 
-        <p>Exemplos de frentes em diferentes áreas:</p>
+        <div class="lista-frentes">
+            <h4>Algumas frentes das quais participa</h4>
 
-        <ul class="lista-frentes-destaque">
-            ${frentesSelecionadas.map(frente => `
-                <li>
-                    <span>${frente.tema}</span>
-                    <strong>${frente.titulo}</strong>
-                </li>
-            `).join("")}
-        </ul>
-    </article>
+            <ul>
+                ${frentesSelecionadas.map(frente => `
+                    <li>${frente.titulo}</li>
+                `).join("")}
+            </ul>
+
+            <p class="nota-frentes">
+             As frentes apresentadas foram selecionadas por sorteio entre aquelas em que o deputado tem participação registrada.
+            </p>
+        </div>
+    </div>
 `;
 
     } catch (erro) {

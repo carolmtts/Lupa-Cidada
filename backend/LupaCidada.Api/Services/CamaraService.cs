@@ -76,8 +76,27 @@ private static readonly Dictionary<int, (string Conteudo, DateTimeOffset Consult
          return resposta.GetProperty("dados").Clone();
     }
 
+public async Task<JsonElement> BuscarHistoricoDeputadoAsync(int deputadoId)
+{
+    var endereco =
+        $"https://dadosabertos.camara.leg.br/api/v2/deputados/{deputadoId}/historico";
 
+    var resposta =
+        await _httpClient.GetFromJsonAsync<JsonElement>(endereco);
 
+    return resposta.GetProperty("dados").Clone();
+}
+
+public async Task<JsonElement> BuscarSituacoesDeputadoAsync()
+{
+    const string endereco =
+        "https://dadosabertos.camara.leg.br/api/v2/referencias/deputados/codSituacao";
+
+    var resposta =
+        await _httpClient.GetFromJsonAsync<JsonElement>(endereco);
+
+    return resposta.GetProperty("dados").Clone();
+}
 
 public async Task<JsonElement> BuscarProposicoesAsync(int deputadoId)
 {

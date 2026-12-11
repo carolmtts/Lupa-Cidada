@@ -13,6 +13,7 @@ const botaoVerTodos = document.getElementById("ver-todos-deputados");
 
 const fonteDados = document.getElementById("fonte-dados");
 const consultaRealizada = document.getElementById("consulta-realizada");
+const indicadorCarregamento = document.getElementById("indicador-carregamento");
 
 // Lista completa armazenada durante o uso da página.
 let deputadosDisponiveis = null;
@@ -37,6 +38,9 @@ carregarTodosDeputados();
 
 
 async function carregarTodosDeputados() {
+
+    indicadorCarregamento.hidden = false;
+
     try {
         const resposta = await fetch(`${API_URL}/api/deputados`);
 
@@ -81,6 +85,10 @@ consultaRealizada.textContent =
         totalDeputados.textContent = "Indisponível";
 
         return false;
+    }
+
+    finally {
+    indicadorCarregamento.hidden = true;
     }
 }
 
