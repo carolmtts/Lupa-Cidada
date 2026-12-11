@@ -27,7 +27,6 @@ Inicialmente, utilizaremos dados oficiais da Câmara dos Deputados, com possibil
 - HTML
 - CSS
 - JavaScript
-- PostgreSQL
 - APIs REST
 - Git e GitHub
 
