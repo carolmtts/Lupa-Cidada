@@ -105,13 +105,31 @@
 <div id="lista-proposicoes"></div>
 </section>
 
+
 <section id="votacoes">
     <h2>Votações</h2>
 
     <p>
-        Aqui serão apresentados os registros de votos individuais
-        encontrados nas votações da Câmara dos Deputados.
+        As votações são momentos em que os deputados registram suas posições
+        sobre propostas e outros assuntos discutidos na Câmara dos Deputados.
+        Acompanhar esses registros ajuda a conhecer como o parlamentar se
+        posicionou nas decisões legislativas.
     </p>
+
+    <div id="panorama-votacoes">
+        <h3>Panorama dos votos registrados</h3>
+
+        <p>
+            Veja como os votos individuais encontrados nos registros oficiais
+            estão distribuídos.
+        </p>
+
+        <div id="indicadores-votacoes"></div>
+
+        <p id="explicacao-votacoes">
+            Aguardando os dados para apresentar o panorama.
+        </p>
+    </div>
 
     <p>
         <strong>Importante:</strong> nem toda votação registra
@@ -120,20 +138,55 @@
         que o parlamentar esteve ausente ou deixou de votar.
     </p>
 
-    <p id="mensagem-votacoes">
-        Aguardando consulta das votações...
-    </p>
-
-    <div id="lista-votacoes"></div>
+    <div class="acoes-votacoes">
+    <a href="votacoes.html" class="botao-votacoes">
+        Ver todas as votações
+    </a>
+</div>
 </section>
 
 
         <section id="participacao">
-            <h2>Participação na Câmara</h2>
-            <p>Órgãos, comissões e frentes parlamentares.</p>
-        </section>
+    <h2>Participação na Câmara</h2>
+
+    <p>
+        Veja em quais órgãos e frentes parlamentares o deputado tem
+        participação registrada na Câmara dos Deputados.
+    </p>
+
+    <p class="observacao-participacao">
+    Os dados apresentam os órgãos e as frentes parlamentares
+    registrados na consulta à Câmara dos Deputados. As frentes
+    podem ter sido criadas em diferentes legislaturas.
+    </p>
+
+    
+<div id="panorama-orgaos" class="participacao-grupo">
+    <h3>Órgãos da Câmara</h3>
+    <div id="indicadores-orgaos"></div>
+
+    <div class="acoes-participacao">
+        <a href="orgaos.html" class="botao-participacao">
+            Ver todos os órgãos
+        </a>
+    </div>
+</div>
+
+<div id="panorama-frentes" class="participacao-grupo">
+    <h3>Frentes parlamentares</h3>
+    <div id="indicadores-frentes"></div>
+
+    <div class="acoes-participacao">
+        <a href="frentes.html" class="botao-participacao">
+            Ver todas as frentes
+        </a>
+    </div>
+</div>
+</section>
+
 
         
+
 <section id="despesas">
     <h2>Despesas parlamentares</h2>
 
@@ -147,14 +200,43 @@
         disponíveis na fonte oficial.
     </p>
 
-    <p id="mensagem-despesas">
-        Aguardando consulta das despesas...
-    </p>
+    <div id="panorama-despesas">
+        <h3>Panorama das despesas</h3>
+        <div id="resumo-despesas"></div>
+        <p class="observacao-periodo-despesas">
+    O intervalo corresponde aos documentos encontrados na consulta
+    à Câmara dos Deputados. A ausência de registros anteriores
+    não significa necessariamente que não houve despesas nesses períodos.
+</p>
+    </div>
 
-    <div id="resumo-despesas"></div>
+    <div id="categorias-despesas">
+        <h3>Maiores categorias de gastos</h3>
+        <p>
+    Estas são as seis categorias com os maiores valores de despesas
+    registrados para este deputado. A classificação considera
+    a soma dos valores dos documentos em cada categoria.
+</p>
+        <div id="ranking-despesas"></div>
 
-    <div id="lista-despesas"></div>
+        <div class="acoes-despesas">
+    <a href="despesas.html" class="botao-despesas">
+        Ver todos os documentos
+    </a>
+</div>
+    </div>
+
+    <div id="documentos-despesas">
+        <h3>Documentos de despesas</h3>
+
+        <p id="mensagem-despesas">
+            Aguardando consulta das despesas...
+        </p>
+
+        <div id="lista-despesas"></div>
+    </div>
 </section>
+
 
     </main>
 

@@ -1129,6 +1129,7 @@ footer p {
 
 #tipos-proposicoes {
     margin-top: 0;
+    margin-left: 50px;
 }
 
 .mapa-instrucao {
@@ -1376,5 +1377,707 @@ footer p {
     font-size: 12px;
     line-height: 1.4;
     border-radius: 4px;
+    display: none;
+}
+
+#mapa-blocos-proposicoes {
+    margin-right: 40px;
+}
+
+#grafico-tipos-proposicoes {
+    margin-left: 70px;
+}
+
+#votacoes {
+    margin-top: 36px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+#votacoes > p {
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+#mensagem-votacoes {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    margin-top: 24px;
+}
+
+#lista-votacoes {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#lista-votacoes .card h3 {
+    color: var(--azul-marinho);
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+}
+
+#lista-votacoes .card p {
+    line-height: 1.6;
+    margin: 8px 0;
+    color: var(--texto);
+}
+
+#lista-votacoes .card a {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--azul-petroleo);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#lista-votacoes .card a:hover {
+    text-decoration: underline;
+}
+
+
+/* Panorama das votações */
+#panorama-votacoes {
+    margin: 24px 0 32px;
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid #e1e7ed;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+#panorama-votacoes h3 {
+    margin-top: 0;
+    color: var(--azul-marinho);
+}
+
+#panorama-votacoes > p {
+    line-height: 1.6;
+    color: var(--texto);
+}
+
+#indicadores-votacoes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+}
+
+#explicacao-votacoes {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--borda);
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+}
+
+@media (max-width: 700px) {
+    #indicadores-votacoes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #panorama-votacoes {
+        padding: 18px;
+    }
+}
+
+#indicadores-votacoes .indicador-votacao {
+    padding: 20px;
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    border-top: 4px solid var(--azul-petroleo);
+}
+
+#indicadores-votacoes .indicador-votacao h4 {
+    margin: 0 0 10px;
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+#indicadores-votacoes .indicador-votacao strong {
+    display: block;
+    color: var(--azul-marinho);
+    font-size: 1.8rem;
+    line-height: 1.2;
+}
+
+#indicadores-votacoes .indicador-votacao p {
+    margin: 10px 0 0;
+    color: var(--texto-suave);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 420px) {
+    #indicadores-votacoes .indicador-votacao {
+        padding: 14px;
+    }
+
+    #indicadores-votacoes .indicador-votacao strong {
+        font-size: 1.5rem;
+    }
+}
+
+.acoes-votacoes {
+    display: flex;
+    justify-content: center;
+    margin-top: 28px;
+}
+
+.botao-votacoes {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: var(--azul-petroleo);
+    color: var(--branco);
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.botao-votacoes:hover {
+    background-color: var(--azul-marinho);
+}
+/* Participação na Câmara */
+.participacao-grupo {
+    margin: 24px 0 32px;
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid #e1e7ed;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.participacao-grupo h3 {
+    margin-top: 0;
+    color: var(--azul-marinho);
+}
+
+#indicadores-orgaos,
+#indicadores-frentes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.indicador-participacao {
+    padding: 20px;
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-top: 4px solid var(--azul-petroleo);
+    border-radius: 10px;
+}
+
+.indicador-participacao h4 {
+    margin: 0 0 10px;
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.indicador-participacao strong {
+    display: block;
+    color: var(--azul-marinho);
+    font-size: 1.8rem;
+    line-height: 1.2;
+}
+
+.observacao-participacao {
+    margin-top: 20px;
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 500px) {
+    .participacao-grupo {
+        padding: 18px;
+    }
+
+    .indicador-participacao {
+        padding: 14px;
+    }
+
+    .indicador-participacao strong {
+        font-size: 1.5rem;
+    }
+}
+
+/* Participação na Câmara */
+.participacao-grupo {
+    margin: 24px 0 32px;
+    padding: 28px;
+    background-color: #ffffff;
+    border: 1px solid #e1e7ed;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.participacao-grupo h3 {
+    margin-top: 0;
+    color: var(--azul-marinho);
+}
+
+#indicadores-orgaos,
+#indicadores-frentes {
+    margin-top: 24px;
+}
+
+.resumo-orgaos {
+    display: grid;
+    grid-template-columns: minmax(130px, 0.8fr) 2fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.total-orgaos {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.total-orgaos strong,
+#indicadores-frentes .indicador-participacao > strong {
+    color: var(--azul-marinho);
+    font-size: 3rem;
+    line-height: 1;
+}
+
+.total-orgaos span {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+}
+
+.distribuicao-funcoes h4 {
+    margin: 0 0 18px;
+    color: var(--texto);
+    font-size: 0.95rem;
+}
+
+.linha-funcao {
+    margin-bottom: 16px;
+}
+
+.rotulo-funcao {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 7px;
+    color: var(--texto);
+    font-size: 0.9rem;
+}
+
+.rotulo-funcao strong {
+    color: var(--azul-marinho);
+}
+
+.barra-funcao {
+    height: 9px;
+    overflow: hidden;
+    background-color: #e8eeec;
+    border-radius: 10px;
+}
+
+.barra-funcao span {
+    display: block;
+    height: 100%;
+    background-color: var(--azul-petroleo);
+    border-radius: 10px;
+}
+
+.linha-funcao:nth-of-type(3) .barra-funcao span {
+    background-color: var(--verde-petroleo);
+}
+
+.linha-funcao:nth-of-type(4) .barra-funcao span {
+    background-color: #8b9da5;
+}
+
+/* Frentes parlamentares */
+#indicadores-frentes .indicador-participacao {
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+#indicadores-frentes .indicador-participacao h4 {
+    margin: 0 0 10px;
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+#indicadores-frentes .indicador-participacao strong {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.observacao-participacao {
+    margin-top: 20px;
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .participacao-grupo {
+        padding: 20px;
+    }
+
+    .resumo-orgaos {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .total-orgaos strong,
+    #indicadores-frentes .indicador-participacao strong {
+        font-size: 2.5rem;
+    }
+}
+/* Frentes parlamentares em destaque */
+.lista-frentes-destaque {
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lista-frentes-destaque li {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--borda);
+}
+
+.lista-frentes-destaque li:last-child {
+    border-bottom: none;
+}
+
+.lista-frentes-destaque li span {
+    color: var(--verde-petroleo);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.lista-frentes-destaque li strong {
+    color: var(--texto);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+#indicadores-frentes .indicador-participacao {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    column-gap: 36px;
+    align-items: start;
+}
+
+#indicadores-frentes .indicador-participacao h4 {
+    grid-column: 1;
+}
+
+#indicadores-frentes .indicador-participacao > strong {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+#indicadores-frentes .indicador-participacao p,
+#indicadores-frentes .lista-frentes-destaque {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+}
+
+@media (max-width: 600px) {
+    #indicadores-frentes .indicador-participacao {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    #indicadores-frentes .indicador-participacao h4,
+    #indicadores-frentes .indicador-participacao > strong,
+    #indicadores-frentes .indicador-participacao p,
+    #indicadores-frentes .lista-frentes-destaque {
+        grid-column: 1;
+        grid-row: auto;
+    }
+}
+
+.acoes-participacao {
+    display: flex;
+    justify-content: center;
+    margin-top: 28px;
+}
+
+.botao-participacao {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: var(--azul-petroleo);
+    color: var(--branco);
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.botao-participacao:hover {
+    background-color: var(--azul-marinho);
+}
+#participacao {
+    margin-top: 36px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    position: relative;
+    isolation: isolate;
+}
+
+#participacao::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background-color: #eaf0ee;
+}
+/* Despesas parlamentares */
+#panorama-despesas,
+#categorias-despesas,
+#documentos-despesas {
+    margin: 24px 0 32px;
+    padding: 28px;
+    background-color: #ffffff;
+    border: 1px solid #e1e7ed;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+#panorama-despesas h3,
+#categorias-despesas h3,
+#documentos-despesas h3 {
+    margin-top: 0;
+    color: var(--azul-marinho);
+}
+
+#categorias-despesas > p {
+    color: var(--texto-suave);
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    #panorama-despesas,
+    #categorias-despesas,
+    #documentos-despesas {
+        padding: 20px;
+    }
+}
+/* Panorama de despesas — visual editorial */
+#resumo-despesas {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+#resumo-despesas .indicador-despesa {
+    padding: 24px;
+    border-radius: 12px;
+    background: #f4f6f5;
+    border: 1px solid var(--borda);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 130px;
+}
+
+#resumo-despesas .indicador-despesa:first-child {
+    background: var(--azul-marinho);
+    border-color: var(--azul-marinho);
+}
+
+#resumo-despesas .indicador-despesa:nth-child(2) {
+    background: var(--verde-petroleo);
+    border-color: var(--verde-petroleo);
+}
+
+#resumo-despesas .indicador-despesa h4 {
+    margin: 0 0 18px;
+    color: var(--texto-suave);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+#resumo-despesas .indicador-despesa:first-child h4,
+#resumo-despesas .indicador-despesa:nth-child(2) h4 {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+#resumo-despesas .indicador-despesa strong {
+    color: var(--azul-marinho);
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+#resumo-despesas .indicador-despesa:first-child strong,
+#resumo-despesas .indicador-despesa:nth-child(2) strong {
+    color: var(--branco);
+}
+
+#resumo-despesas .indicador-despesa:nth-child(4) {
+    grid-column: 1 / -1;
+    min-height: auto;
+    padding: 16px 22px;
+    flex-direction: row;
+    align-items: center;
+}
+
+#resumo-despesas > p {
+    grid-column: 1 / -1;
+    margin: 8px 0 0;
+    color: var(--texto-suave);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    #resumo-despesas {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #resumo-despesas .indicador-despesa {
+        padding: 18px;
+        min-height: 115px;
+    }
+
+    #resumo-despesas .indicador-despesa:nth-child(4) {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 380px) {
+    #resumo-despesas {
+        grid-template-columns: 1fr;
+    }
+}
+/* Destaque para o total de glosas */
+#resumo-despesas .indicador-despesa:nth-child(3) {
+    background: #fff4cc;
+    border-color: #ead58a;
+}
+
+#resumo-despesas .indicador-despesa:nth-child(3) h4,
+#resumo-despesas .indicador-despesa:nth-child(3) strong {
+    color: #705514;
+}
+
+/* Período dos documentos */
+#resumo-despesas .indicador-despesa:nth-child(4) strong {
+    font-size: 1.1rem;
+}
+/* Ranking das categorias de despesas */
+#ranking-despesas {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 28px;
+}
+
+.item-ranking-despesa {
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.item-ranking-despesa:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.cabecalho-ranking-despesa {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.cabecalho-ranking-despesa strong {
+    color: var(--azul-marinho);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.cabecalho-ranking-despesa span {
+    color: var(--verde-petroleo);
+    font-size: 1rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.barra-ranking-despesa {
+    width: 100%;
+    height: 12px;
+    overflow: hidden;
+    background: #eaf0ee;
+    border-radius: 20px;
+}
+
+.barra-ranking-despesa span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        var(--azul-marinho),
+        var(--verde-petroleo)
+    );
+    border-radius: 20px;
+}
+
+.item-ranking-despesa > p {
+    margin: 8px 0 0;
+    color: var(--texto-suave);
+    font-size: 0.82rem;
+}
+
+@media (max-width: 600px) {
+    .cabecalho-ranking-despesa {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+}
+/* Botão para todos os documentos de despesas */
+.acoes-despesas {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.botao-despesas {
+    display: inline-block;
+    padding: 12px 26px;
+    background-color: var(--azul-marinho);
+    color: var(--branco);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.botao-despesas:hover {
+    background-color: var(--azul-petroleo);
+}
+
+.botao-despesas:focus-visible {
+    outline: 3px solid var(--verde-petroleo);
+    outline-offset: 3px;
+}
+#documentos-despesas {
     display: none;
 }

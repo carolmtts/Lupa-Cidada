@@ -263,12 +263,16 @@ app.MapGet("/api/deputados/{id:int}/votacoes", async (
             dados = resultado.Votos
         });
     }
-    catch (HttpRequestException)
-    {
-        return Results.Problem(
-            "Não foi possível consultar os votos na Câmara dos Deputados."
-        );
-    }
+    catch (HttpRequestException ex)
+{
+    Console.WriteLine(
+        $"Erro ao consultar votos do deputado {id}: {ex}"
+    );
+
+    return Results.Problem(
+        "Não foi possível consultar os votos na Câmara dos Deputados."
+    );
+}
 });
 
 
@@ -348,82 +352,6 @@ app.MapGet("/api/deputados/{id:int}/despesas", async (
     }
 });
 
-
- // Profissões declaradas pelo parlamentar
-app.MapGet("/api/deputados/{id:int}/profissoes", async (
-    int id,
-    CamaraService camaraService) =>
-{
-    if (id <= 0)
-    {
-        return Results.BadRequest(
-            "Informe um código válido de parlamentar."
-        );
-    }
-
-    try
-    {
-        var profissoes =
-            await camaraService.BuscarProfissoesAsync(id);
-
-        return Results.Ok(new
-        {
-            fonte = "Câmara dos Deputados",
-            enderecoFonte = "https://dadosabertos.camara.leg.br/",
-            consultadoEm = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(
-                DateTimeOffset.UtcNow,
-                "America/Sao_Paulo"
-            ),
-            deputadoId = id,
-            totalDeProfissoes = profissoes.Count,
-            dados = profissoes
-        });
-    }
-    catch (HttpRequestException)
-    {
-        return Results.Problem(
-            "Não foi possível consultar as profissões na Câmara dos Deputados."
-        );
-    }
-});
-
-// Ocupações registradas pelo parlamentar
-app.MapGet("/api/deputados/{id:int}/ocupacoes", async (
-    int id,
-    CamaraService camaraService) =>
-{
-    if (id <= 0)
-    {
-        return Results.BadRequest(
-            "Informe um código válido de parlamentar."
-        );
-    }
-
-    try
-    {
-        var ocupacoes =
-            await camaraService.BuscarOcupacoesAsync(id);
-
-        return Results.Ok(new
-        {
-            fonte = "Câmara dos Deputados",
-            enderecoFonte = "https://dadosabertos.camara.leg.br/",
-            consultadoEm = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(
-                DateTimeOffset.UtcNow,
-                "America/Sao_Paulo"
-            ),
-            deputadoId = id,
-            totalDeOcupacoes = ocupacoes.Count,
-            dados = ocupacoes
-        });
-    }
-    catch (HttpRequestException)
-    {
-        return Results.Problem(
-            "Não foi possível consultar as ocupações na Câmara dos Deputados."
-        );
-    }
-});
 
 // Órgãos dos quais o deputado participa
 app.MapGet("/api/deputados/{id:int}/orgaos", async (

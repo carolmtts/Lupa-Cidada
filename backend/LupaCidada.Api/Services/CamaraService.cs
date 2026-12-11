@@ -13,9 +13,8 @@ public class CamaraService
     private readonly HttpClient _httpClient;
     private static readonly SemaphoreSlim _travaArquivoVotos = new(1, 1);
 
-private static string? _arquivoVotos2026;
-
-private static DateTimeOffset _arquivoVotos2026ConsultadoEm;
+private static readonly Dictionary<int, (string Conteudo, DateTimeOffset ConsultadoEm)>
+    _arquivosVotos = new();
 
     public CamaraService(HttpClient httpClient)
     {
@@ -206,38 +205,143 @@ public async Task<(List<VotoDeputadoDto> Votos, DateTimeOffset ConsultadoEm)>
         throw new ArgumentException("Código de parlamentar inválido.");
     }
 
-    string conteudoArquivo;
-    DateTimeOffset consultadoEm;
+    List<string> conteudosArquivos;
+DateTimeOffset consultadoEm;
 
-    await _travaArquivoVotos.WaitAsync();
+await _travaArquivoVotos.WaitAsync();
 
-    try
+try
+{
+    conteudosArquivos = new List<string>();
+
+    for (int ano = 2019; ano <= 2026; ano++)
     {
-        bool precisaAtualizar =
-            string.IsNullOrEmpty(_arquivoVotos2026) ||
-            DateTimeOffset.UtcNow - _arquivoVotos2026ConsultadoEm
-                >= TimeSpan.FromHours(6);
-
-        if (precisaAtualizar)
+        if (!_arquivosVotos.TryGetValue(ano, out var cache) ||
+            DateTimeOffset.UtcNow - cache.ConsultadoEm
+                >= TimeSpan.FromHours(6))
         {
-            const string endereco =
-                "https://dadosabertos.camara.leg.br/arquivos/votacoesVotos/csv/votacoesVotos-2026.csv";
+            string endereco =
+                $"https://dadosabertos.camara.leg.br/arquivos/votacoesVotos/csv/votacoesVotos-{ano}.csv";
 
-            var novoArquivo =
-                await _httpClient.GetStringAsync(endereco);
+            string? novoArquivo = null;
 
-            _arquivoVotos2026 = novoArquivo;
-            _arquivoVotos2026ConsultadoEm = DateTimeOffset.UtcNow;
+using var memoria = new MemoryStream();
+
+long tamanhoTotal = -1;
+long inicio = 0;
+const int tamanhoBloco = 1024 * 1024;
+
+while (tamanhoTotal == -1 || inicio < tamanhoTotal)
+{
+    bool blocoBaixado = false;
+
+    for (int tentativa = 1; tentativa <= 3; tentativa++)
+    {
+        try
+        {
+            using var requisicao = new HttpRequestMessage(
+                HttpMethod.Get,
+                endereco
+            );
+
+            requisicao.Headers.Range =
+                new System.Net.Http.Headers.RangeHeaderValue(
+                    inicio,
+                    inicio + tamanhoBloco - 1
+                );
+
+            using var resposta = await _httpClient.SendAsync(
+                requisicao,
+                HttpCompletionOption.ResponseHeadersRead
+            );
+
+            resposta.EnsureSuccessStatusCode();
+
+            if (resposta.StatusCode != System.Net.HttpStatusCode.PartialContent)
+            {
+                throw new HttpRequestException(
+                    $"A Câmara não aceitou o download parcial de {ano}."
+                );
+            }
+
+            tamanhoTotal = resposta.Content.Headers.ContentRange?.Length
+                ?? throw new HttpRequestException(
+                    "Não foi possível identificar o tamanho do arquivo."
+                );
+
+            using var fluxo = await resposta.Content.ReadAsStreamAsync();
+
+            byte[] buffer = new byte[tamanhoBloco];
+            int bytesLidos;
+            long bytesDoBloco = 0;
+
+            while ((bytesLidos = await fluxo.ReadAsync(buffer, 0, buffer.Length)) > 0)
+            {
+                await memoria.WriteAsync(buffer, 0, bytesLidos);
+                bytesDoBloco += bytesLidos;
+            }
+
+            inicio += bytesDoBloco;
+
+            if (inicio < tamanhoTotal &&
+                bytesDoBloco != tamanhoBloco)
+            {
+                throw new IOException("Bloco recebido incompleto.");
+            }
+
+            blocoBaixado = true;
+            break;
+        }
+        catch (Exception ex) when (
+            ex is HttpRequestException or IOException)
+        {
+            Console.WriteLine(
+                $"Falha no arquivo {ano}, posição {inicio}, tentativa {tentativa}: {ex.Message}"
+            );
+
+            if (tentativa == 3)
+            {
+                throw;
+            }
+
+            await Task.Delay(TimeSpan.FromSeconds(2 * tentativa));
+        }
+    }
+
+    if (!blocoBaixado)
+    {
+        throw new IOException($"Não foi possível baixar o arquivo de {ano}.");
+    }
+}
+
+novoArquivo = System.Text.Encoding.UTF8.GetString(memoria.ToArray());
+
+if (novoArquivo == null)
+{
+    throw new HttpRequestException(
+        $"Não foi possível baixar o arquivo de votos de {ano}."
+    );
+}
+
+cache = (novoArquivo, DateTimeOffset.UtcNow);
+
+            _arquivosVotos[ano] = cache;
         }
 
-        conteudoArquivo = _arquivoVotos2026!;
-        consultadoEm = _arquivoVotos2026ConsultadoEm;
-    }
-    finally
-    {
-        _travaArquivoVotos.Release();
+        conteudosArquivos.Add(cache.Conteudo);
     }
 
+    consultadoEm = DateTimeOffset.UtcNow;
+}
+finally
+{
+    _travaArquivoVotos.Release();
+}
+
+    var votos = new List<VotoDeputadoDto>();
+
+foreach (var conteudoArquivo in conteudosArquivos)
+{
     using var leitor = new StringReader(conteudoArquivo);
     using var parser = new TextFieldParser(leitor);
 
@@ -251,7 +355,7 @@ public async Task<(List<VotoDeputadoDto> Votos, DateTimeOffset ConsultadoEm)>
     if (cabecalho == null)
     {
         throw new InvalidOperationException(
-            "O arquivo de votos não possui cabeçalho."
+            "Um dos arquivos de votos não possui cabeçalho."
         );
     }
 
@@ -262,8 +366,6 @@ public async Task<(List<VotoDeputadoDto> Votos, DateTimeOffset ConsultadoEm)>
             item => item.indice,
             StringComparer.OrdinalIgnoreCase
         );
-
-    var votos = new List<VotoDeputadoDto>();
 
     while (!parser.EndOfData)
     {
@@ -315,8 +417,20 @@ public async Task<(List<VotoDeputadoDto> Votos, DateTimeOffset ConsultadoEm)>
             }
         });
     }
+}
 
-    return (votos, consultadoEm);
+Console.WriteLine("ENTROU NO PROCESSAMENTO DOS VOTOS");
+
+    votos = votos
+    .OrderByDescending(v => v.DataHoraVoto ?? DateTime.MinValue)
+    .ToList();
+
+    Console.WriteLine(
+    "Tipos de voto encontrados: " +
+    string.Join(", ", votos.Select(v => v.Voto).Distinct().OrderBy(v => v))
+);
+
+return (votos, consultadoEm);
 }
 
 
@@ -531,6 +645,7 @@ var resposta =
 
         if (resposta.TryGetProperty("links", out var links))
         {
+
             foreach (var link in links.EnumerateArray())
             {
                 if (
@@ -539,6 +654,7 @@ var resposta =
                     link.TryGetProperty("href", out var href)
                 )
                 {
+                
                     endereco = href.GetString();
                     break;
                 }

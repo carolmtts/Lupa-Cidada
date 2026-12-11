@@ -1223,11 +1223,12 @@ if (!exibirLista) {
     renderizarPagina();
 }
 
-async function carregarVotacoes() {
-    mensagemVotacoes.textContent =
-        "Buscando registros de votação na Câmara dos Deputados...";
 
-    listaVotacoes.innerHTML = "";
+async function carregarVotacoes() {
+    const explicacao = document.getElementById("explicacao-votacoes");
+
+    explicacao.textContent =
+        "Buscando registros de votação na Câmara dos Deputados...";
 
     try {
         const resposta = await fetch(
@@ -1240,30 +1241,115 @@ async function carregarVotacoes() {
 
         const resultado = await resposta.json();
 
-        exibirVotacoes(resultado.dados);
+        renderizarPanoramaVotacoes(resultado.dados || []);
 
         const dataConsulta = new Date(resultado.consultadoEm);
 
-mensagemVotacoes.textContent =
-    `${resultado.totalDeVotos} registros individuais encontrados. ` +
-    `Fonte: ${resultado.fonte}. ` +
-    `Última consulta do sistema: ${dataConsulta.toLocaleString("pt-BR")}. ` +
-    "Esse horário indica quando o Lupa Cidadã consultou os registros, não a data em que as votações aconteceram.";
-
+        explicacao.textContent =
+            "Período considerado: 2019 a 2026. " +
+            `${resultado.totalDeVotos} registros individuais encontrados. ` +
+            `Fonte: ${resultado.fonte}. ` +
+            `Última consulta: ${dataConsulta.toLocaleString("pt-BR")}. ` +
+            "Nem todas as votações registram individualmente o voto de cada parlamentar.";
+            
     } catch (erro) {
         console.error(erro);
 
-        listaVotacoes.innerHTML = "";
-
-        mensagemVotacoes.textContent =
-            "Não foi possível carregar os registros de votação. Tente novamente.";
+        explicacao.textContent =
+            "Não foi possível carregar o panorama das votações. Tente novamente.";
     }
 }
 
 
+function renderizarPanoramaVotacoes(votacoes) {
+    const indicadores = document.getElementById("indicadores-votacoes");
+
+    const normalizar = valor =>
+        (valor || "").trim().toLowerCase();
+
+    const contar = valor =>
+        votacoes.filter(v => normalizar(v.voto) === normalizar(valor)).length;
+
+    const total = votacoes.length;
+    const sim = contar("Sim");
+    const nao = contar("Não");
+    const abstencao = contar("Abstenção");
+    const obstrucao = contar("Obstrução");
+    const artigo17 = contar("Artigo 17");
+    const semInformacao = votacoes.filter(
+        v => !normalizar(v.voto)
+    ).length;
+
+    const dados = [
+        {
+            titulo: "Total de registros",
+            quantidade: total,
+            descricao: "Votos individuais encontrados nos arquivos consultados."
+        },
+        {
+            titulo: "A favor (Sim)",
+            quantidade: sim,
+            descricao: "Registros em que o deputado votou a favor da matéria."
+        },
+        {
+            titulo: "Contra (Não)",
+            quantidade: nao,
+            descricao: "Registros em que o deputado votou contra a matéria."
+        },
+        {
+            titulo: "Abstenções",
+            quantidade: abstencao,
+            descricao: "O deputado registrou abstenção, sem votar a favor ou contra."
+        },
+        {
+            titulo: "Obstruções",
+            quantidade: obstrucao,
+            descricao: "É uma estratégia usada por parlamentares para tentar impedir ou adiar uma votação. Uma das formas é evitar que haja deputados suficientes presentes para que a votação aconteça."
+        },
+        {
+            titulo: "Presidindo a sessão - Artigo 17",
+            quantidade: artigo17,
+            descricao: "Registros em que o deputado era o presidente da sessão de votação da Câmara. Nessa função, ele conduz os trabalhos e, em regra, não vota nas decisões, salvo exceções previstas no Regimento Interno."
+        },
+        {
+            titulo: "Sem informação",
+            quantidade: semInformacao,
+            descricao: "Registros em que o campo de voto está vazio."
+        }
+    ];
+
+    indicadores.innerHTML = "";
+
+    dados.forEach(item => {
+        const cartao = document.createElement("article");
+        cartao.className = "indicador-votacao";
+
+        const titulo = document.createElement("h4");
+        titulo.textContent = item.titulo;
+
+        const numero = document.createElement("strong");
+        numero.textContent = item.quantidade.toLocaleString("pt-BR");
+
+        const descricao = document.createElement("p");
+        descricao.textContent = item.descricao;
+
+        cartao.appendChild(titulo);
+        cartao.appendChild(numero);
+        cartao.appendChild(descricao);
+
+        indicadores.appendChild(cartao);
+    });
+
+    document.getElementById("explicacao-votacoes").textContent =
+    "Período considerado: 2019 a 2026. " +
+    "Os indicadores representam os registros individuais encontrados nos arquivos anuais da Câmara dos Deputados. " +
+    "Nem todas as votações registram individualmente o voto de cada parlamentar.";
+}
+
+
 function exibirVotacoes(votacoes) {
-    const itensPorPagina = 10;
-    let paginaAtual = 1;
+
+        renderizarPanoramaVotacoes(votacoes || []);
 
     if (!votacoes || votacoes.length === 0) {
         listaVotacoes.innerHTML = "";
@@ -1272,13 +1358,12 @@ function exibirVotacoes(votacoes) {
         return;
     }
 
+    const votosRecentes = votacoes.slice(0, 5);
+
     async function renderizarPagina() {
         listaVotacoes.innerHTML = "";
 
-        const inicio = (paginaAtual - 1) * itensPorPagina;
-        const fim = inicio + itensPorPagina;
-
-        const votosDaPagina = votacoes.slice(inicio, fim);
+        const votosDaPagina = votosRecentes;
 
         const cartoesProntos = [];
 
@@ -1375,35 +1460,7 @@ for (const registro of votosDaPagina) {
         cartoesProntos.forEach(cartao => {
             listaVotacoes.appendChild(cartao);
         });
-
-        const totalPaginas =
-            Math.ceil(votacoes.length / itensPorPagina);
-
-        const informacao = document.createElement("p");
-        informacao.textContent =
-            `Página ${paginaAtual} de ${totalPaginas} — ${votacoes.length} registros no total.`;
-
-        const anterior = document.createElement("button");
-        anterior.textContent = "Anterior";
-        anterior.disabled = paginaAtual === 1;
-
-        anterior.addEventListener("click", () => {
-            paginaAtual--;
-            renderizarPagina();
-        });
-
-        const proxima = document.createElement("button");
-        proxima.textContent = "Próxima";
-        proxima.disabled = paginaAtual === totalPaginas;
-
-        proxima.addEventListener("click", () => {
-            paginaAtual++;
-            renderizarPagina();
-        });
-
-        listaVotacoes.appendChild(informacao);
-        listaVotacoes.appendChild(anterior);
-        listaVotacoes.appendChild(proxima);
+       
     }
 
     mensagemVotacoes.textContent =
@@ -1414,12 +1471,19 @@ for (const registro of votosDaPagina) {
 
 
 
+
 async function carregarDespesas() {
-    mensagemDespesas.textContent =
+    const mensagem = document.getElementById("mensagem-despesas");
+    const resumo = document.getElementById("resumo-despesas");
+    const ranking = document.getElementById("ranking-despesas");
+    const lista = document.getElementById("lista-despesas");
+
+    mensagem.textContent =
         "Consultando despesas na Câmara dos Deputados...";
 
-    resumoDespesas.innerHTML = "";
-    listaDespesas.innerHTML = "";
+    resumo.innerHTML = "";
+    ranking.innerHTML = "";
+    lista.innerHTML = "";
 
     try {
         const resposta = await fetch(
@@ -1431,55 +1495,163 @@ async function carregarDespesas() {
         }
 
         const resultado = await resposta.json();
+        const despesas = resultado.dados || [];
 
-        mensagemDespesas.textContent =
-    `${resultado.totalDeDespesas} documentos encontrados. ` +
-    `Fonte: ${resultado.fonte}.`;
+        const formatarMoeda = valor =>
+            Number(valor || 0).toLocaleString("pt-BR", {
+                style: "currency",
+                currency: "BRL"
+            });
 
+        // Período dos documentos
+        const periodos = despesas
+            .filter(d => d.ano > 0 && d.mes >= 1 && d.mes <= 12)
+            .map(d => d.ano * 100 + d.mes)
+            .sort((a, b) => a - b);
+
+        const formatarPeriodo = valor =>
+            `${String(valor % 100).padStart(2, "0")}/${Math.floor(valor / 100)}`;
+
+        const periodo = periodos.length
+            ? `${formatarPeriodo(periodos[0])} a ${formatarPeriodo(periodos[periodos.length - 1])}`
+            : "Não disponível";
+
+        // Indicadores gerais
+        const indicadores = [
+            {
+                titulo: "Documentos encontrados",
+                valor: despesas.length.toLocaleString("pt-BR")
+            },
+            {
+                titulo: "Valor total dos documentos",
+                valor: formatarMoeda(resultado.totalDocumentos)
+            },
+            {
+                titulo: "Total de glosas",
+                valor: formatarMoeda(resultado.totalGlosas)
+            },
+            {
+                titulo: "Período dos registros encontrados",
+                valor: periodo
+            }
+        ];
+
+        indicadores.forEach(item => {
+            const cartao = document.createElement("article");
+            cartao.className = "indicador-despesa";
+
+            const titulo = document.createElement("h4");
+            titulo.textContent = item.titulo;
+
+            const valor = document.createElement("strong");
+            valor.textContent = item.valor;
+
+            cartao.appendChild(titulo);
+            cartao.appendChild(valor);
+            resumo.appendChild(cartao);
+        });
+
+        // Horário da consulta
+        const dataConsulta = new Date(resultado.consultadoEm);
         const consulta = document.createElement("p");
-const dataConsulta = new Date(resultado.consultadoEm);
 
-consulta.textContent = !Number.isNaN(dataConsulta.getTime())
-    ? `Última consulta do sistema: ${dataConsulta.toLocaleString("pt-BR")}. Esse horário indica quando o Lupa Cidadã consultou os documentos, não a data de atualização de cada registro.`
-    : "Horário da consulta indisponível.";
+        consulta.textContent = !Number.isNaN(dataConsulta.getTime())
+            ? `Última consulta do sistema: ${dataConsulta.toLocaleString("pt-BR")}. Esse horário indica quando o Lupa Cidadã consultou os documentos, não a data de atualização de cada registro.`
+            : "Horário da consulta indisponível.";
 
-resumoDespesas.appendChild(consulta);
+        resumo.appendChild(consulta);
 
-        const totalDocumentos = document.createElement("p");
-        totalDocumentos.textContent =
-            `Valor total dos documentos: ${Number(resultado.totalDocumentos).toLocaleString("pt-BR", {
-                style: "currency",
-                currency: "BRL"
-            })}`;
-
-        const totalGlosas = document.createElement("p");
-        totalGlosas.textContent =
-            `Total de glosas: ${Number(resultado.totalGlosas).toLocaleString("pt-BR", {
-                style: "currency",
-                currency: "BRL"
-            })}`;
-
-        resumoDespesas.appendChild(totalDocumentos);
-        resumoDespesas.appendChild(totalGlosas);
-
+        // Explicação sobre glosas
         const explicacao = document.createElement("p");
         explicacao.textContent =
             "Glosa é um valor de despesa questionado ou não reconhecido para reembolso. Esse registro, isoladamente, não comprova irregularidade.";
 
-        resumoDespesas.appendChild(explicacao);
+        resumo.appendChild(explicacao);
 
-        exibirDespesas(resultado.dados);
+        // Agrupamento das despesas por categoria
+        const categorias = {};
+
+        despesas.forEach(despesa => {
+            const nome = despesa.tipoDespesa?.trim() ||
+                "Despesa não especificada";
+
+            if (!categorias[nome]) {
+                categorias[nome] = {
+                    nome,
+                    valor: 0,
+                    quantidade: 0
+                };
+            }
+
+            categorias[nome].valor += Number(despesa.valorDocumento || 0);
+            categorias[nome].quantidade++;
+        });
+
+        const rankingCategorias = Object.values(categorias)
+            .sort((a, b) => b.valor - a.valor);
+
+        const totalGeral = rankingCategorias.reduce(
+            (soma, categoria) => soma + categoria.valor,
+            0
+        );
+
+        // Exibição das seis maiores categorias
+        rankingCategorias.slice(0, 6).forEach(categoria => {
+            const percentual = totalGeral > 0
+                ? (categoria.valor / totalGeral) * 100
+                : 0;
+
+            const item = document.createElement("article");
+            item.className = "item-ranking-despesa";
+
+            const cabecalho = document.createElement("div");
+            cabecalho.className = "cabecalho-ranking-despesa";
+
+            const nome = document.createElement("strong");
+            nome.textContent = categoria.nome;
+
+            const valor = document.createElement("span");
+            valor.textContent = formatarMoeda(categoria.valor);
+
+            cabecalho.appendChild(nome);
+            cabecalho.appendChild(valor);
+
+            const barra = document.createElement("div");
+            barra.className = "barra-ranking-despesa";
+
+            const preenchimento = document.createElement("span");
+            preenchimento.style.width = `${percentual}%`;
+
+            barra.appendChild(preenchimento);
+
+            const detalhe = document.createElement("p");
+            detalhe.textContent =
+                `${categoria.quantidade.toLocaleString("pt-BR")} documentos · ${percentual.toFixed(1).replace(".", ",")}% do valor total`;
+
+            item.appendChild(cabecalho);
+            item.appendChild(barra);
+            item.appendChild(detalhe);
+
+            ranking.appendChild(item);
+        });
+
+        mensagem.textContent =
+            `${resultado.totalDeDespesas} documentos encontrados. Fonte: ${resultado.fonte}.`;
+
+        exibirDespesas(despesas);
 
     } catch (erro) {
         console.error("Erro ao carregar despesas:", erro);
 
-        resumoDespesas.innerHTML = "";
-        listaDespesas.innerHTML = "";
+        resumo.innerHTML = "";
+        ranking.innerHTML = "";
+        lista.innerHTML = "";
 
-        mensagemDespesas.textContent =
+        mensagem.textContent =
             "Não foi possível carregar as despesas. Tente novamente mais tarde.";
     }
 }
+
 
 
 function exibirDespesas(despesas) {
@@ -1610,169 +1782,14 @@ referencia.textContent =
     renderizarPagina();
 }
 
-        
-async function carregarFormacao(deputado) {
-    conteudoFormacao.innerHTML =
-        "<p>Consultando informações profissionais na Câmara dos Deputados...</p>";
-
-    try {
-        const [respostaProfissoes, respostaOcupacoes] =
-            await Promise.all([
-                fetch(`${API_URL}/api/deputados/${deputadoId}/profissoes`),
-                fetch(`${API_URL}/api/deputados/${deputadoId}/ocupacoes`)
-            ]);
-
-        if (!respostaProfissoes.ok || !respostaOcupacoes.ok) {
-            throw new Error("Não foi possível consultar as informações profissionais.");
-        }
-
-        const [resultadoProfissoes, resultadoOcupacoes] =
-            await Promise.all([
-                respostaProfissoes.json(),
-                respostaOcupacoes.json()
-            ]);
-
-        conteudoFormacao.innerHTML = "";
-
-        const explicacao = document.createElement("p");
-explicacao.textContent =
-    "As informações abaixo correspondem aos registros profissionais disponíveis no cadastro consultado da Câmara dos Deputados. O preenchimento incompleto não significa necessariamente ausência de experiência profissional.";
-
-conteudoFormacao.appendChild(explicacao);
-
-        // Escolaridade
-        const tituloEscolaridade = document.createElement("h3");
-        tituloEscolaridade.textContent = "Escolaridade";
-
-        const escolaridade = document.createElement("p");
-
-escolaridade.textContent =
-    deputado.escolaridade || "Não informada pela Câmara.";
-
-        conteudoFormacao.appendChild(tituloEscolaridade);
-        conteudoFormacao.appendChild(escolaridade);
-
-        // Profissões declaradas
-        const tituloProfissoes = document.createElement("h3");
-        tituloProfissoes.textContent = "Profissões declaradas";
-
-        conteudoFormacao.appendChild(tituloProfissoes);
-
-        const profissoes = resultadoProfissoes.dados || [];
-
-        const profissoesValidas = profissoes.filter(
-            profissao => profissao.titulo?.trim()
-        );
-
-        if (profissoesValidas.length > 0) {
-            profissoesValidas.forEach(profissao => {
-                const item = document.createElement("p");
-                item.textContent = profissao.titulo;
-
-                if (profissao.dataHora) {
-                    const data = new Date(profissao.dataHora);
-
-                    item.textContent +=
-                        ` — registro em ${data.toLocaleDateString("pt-BR")}`;
-                }
-
-                conteudoFormacao.appendChild(item);
-            });
-        } else {
-            const mensagem = document.createElement("p");
-            mensagem.textContent =
-    "Nenhuma profissão consta nos registros preenchidos consultados na Câmara dos Deputados.";
-
-            conteudoFormacao.appendChild(mensagem);
-        }
-
-        // Ocupações
-        const tituloOcupacoes = document.createElement("h3");
-        tituloOcupacoes.textContent = "Trajetória profissional";
-
-        conteudoFormacao.appendChild(tituloOcupacoes);
-
-        const ocupacoes = resultadoOcupacoes.dados || [];
-
-        const ocupacoesValidas = ocupacoes.filter(ocupacao =>
-            ocupacao.titulo?.trim() ||
-            ocupacao.entidade?.trim() ||
-            ocupacao.entidadeUF?.trim() ||
-            ocupacao.entidadePais?.trim() ||
-            ocupacao.anoInicio ||
-            ocupacao.anoFim
-        );
-
-        if (ocupacoesValidas.length > 0) {
-            ocupacoesValidas.forEach(ocupacao => {
-                const item = document.createElement("p");
-
-                const informacoes = [
-                    ocupacao.titulo,
-                    ocupacao.entidade,
-                    ocupacao.entidadeUF,
-                    ocupacao.entidadePais,
-                    ocupacao.anoInicio,
-                    ocupacao.anoFim
-                ].filter(Boolean);
-
-                item.textContent = informacoes.join(" — ");
-                conteudoFormacao.appendChild(item);
-            });
-        } else {
-            const mensagem = document.createElement("p");
-            mensagem.textContent =
-                "Não há informações detalhadas de ocupações profissionais preenchidas no cadastro consultado.";
-
-            conteudoFormacao.appendChild(mensagem);
-        }
-
-        // Fonte e horário das consultas
-        const fonte = document.createElement("p");
-        fonte.textContent =
-            `Fonte: ${resultadoProfissoes.fonte}.`;
-
-        const consulta = document.createElement("p");
-
-const horariosConsulta = [
-    new Date(resultadoProfissoes.consultadoEm).getTime(),
-    new Date(resultadoOcupacoes.consultadoEm).getTime()
-].filter(Number.isFinite);
-
-if (horariosConsulta.length > 0) {
-    const dataConsulta = new Date(Math.max(...horariosConsulta));
-
-    consulta.textContent =
-        `Última consulta do sistema: ${dataConsulta.toLocaleString("pt-BR")}`;
-} else {
-    consulta.textContent = "Horário da consulta indisponível.";
-}
-
-        conteudoFormacao.appendChild(fonte);
-        conteudoFormacao.appendChild(consulta);
-
-const avisoAtualizacao = document.createElement("p");
-avisoAtualizacao.textContent =
-    "O horário indica quando o Lupa Cidadã consultou as informações. A resposta recebida não informa a data específica da última atualização desses registros pela Câmara dos Deputados.";
-
-conteudoFormacao.appendChild(avisoAtualizacao);
-
-    } catch (erro) {
-        console.error("Erro ao carregar formação e trajetória:", erro);
-
-        conteudoFormacao.textContent =
-            "Não foi possível consultar as informações de formação e trajetória profissional. Tente novamente mais tarde.";
-    }
-}
 async function carregarParticipacao() {
-    const secao = document.getElementById("participacao");
+    const indicadoresOrgaos = document.getElementById("indicadores-orgaos");
+    const indicadoresFrentes = document.getElementById("indicadores-frentes");
 
-    if (!secao) return;
+    if (!indicadoresOrgaos || !indicadoresFrentes) return;
 
-    secao.innerHTML = `
-        <h2>Participação na Câmara</h2>
-        <p>Carregando informações sobre órgãos e frentes parlamentares...</p>
-    `;
+    indicadoresOrgaos.textContent = "Carregando informações...";
+    indicadoresFrentes.textContent = "Carregando informações...";
 
     try {
         const [respostaOrgaos, respostaFrentes] = await Promise.all([
@@ -1780,64 +1797,151 @@ async function carregarParticipacao() {
             fetch(`${API_URL}/api/deputados/${deputadoId}/frentes`)
         ]);
 
+        if (!respostaOrgaos.ok || !respostaFrentes.ok) {
+            throw new Error("Não foi possível consultar os dados de participação.");
+        }
+
         const [resultadoOrgaos, resultadoFrentes] = await Promise.all([
             respostaOrgaos.json(),
             respostaFrentes.json()
         ]);
 
-        secao.innerHTML = `
-            <h2>Participação na Câmara</h2>
+        console.log("ÓRGÃOS RECEBIDOS:", resultadoOrgaos.dados);
+        console.log("TOTAL DE REGISTROS:", resultadoOrgaos.dados?.length);
 
-            <div class="participacao-grupo">
-                <h3>Órgãos</h3>
-                <p>Registros de participação do parlamentar em órgãos da Câmara.</p>
-                ${
-                    respostaOrgaos.ok && resultadoOrgaos.dados?.length
-                        ? `<ul>
-                            ${resultadoOrgaos.dados.map(orgao => `
-                                <li>
-                                    <strong>${orgao.nomeOrgao || "Nome não informado"}</strong>
-                                    ${orgao.siglaOrgao ? ` (${orgao.siglaOrgao})` : ""}
-                                    ${orgao.titulo ? ` — ${orgao.titulo}` : ""}
-                                </li>
-                            `).join("")}
-                        </ul>`
-                        : respostaOrgaos.ok
-                            ? "<p>Nenhum registro encontrado na consulta.</p>"
-                            : "<p>Não foi possível consultar os órgãos.</p>"
-                }
-            </div>
+        // Considera somente vínculos de órgãos vigentes.
+        const hoje = new Date();
+        const dataHoje = [
+            hoje.getFullYear(),
+            String(hoje.getMonth() + 1).padStart(2, "0"),
+            String(hoje.getDate()).padStart(2, "0")
+        ].join("-");
 
-            <div class="participacao-grupo">
-                <h3>Frentes parlamentares</h3>
-                <p>Grupos temáticos que reúnem parlamentares em torno de determinados assuntos.</p>
-                ${
-                    respostaFrentes.ok && resultadoFrentes.dados?.length
-                        ? `<ul>
-                            ${resultadoFrentes.dados.map(frente => `
-                                <li>${frente.titulo || "Nome não informado"}</li>
-                            `).join("")}
-                        </ul>`
-                        : respostaFrentes.ok
-                            ? "<p>Nenhum registro encontrado na consulta.</p>"
-                            : "<p>Não foi possível consultar as frentes parlamentares.</p>"
-                }
-            </div>
+        const orgaosAtuais = (resultadoOrgaos.dados || []).filter(orgao => {
+            const inicioValido =
+                !orgao.dataInicio || orgao.dataInicio.slice(0, 10) <= dataHoje;
 
-             <p class="observacao-participacao">
-                <strong>Sobre essas informações:</strong>
-                os registros mostram vínculos cadastrados pela Câmara dos Deputados.
-                Eles não indicam, por si só, o nível de atividade ou a participação
-                efetiva do parlamentar em cada órgão ou frente.
-            </p>
-        `;
+            const fimValido =
+                !orgao.dataFim || orgao.dataFim.slice(0, 10) >= dataHoje;
+
+            return inicioValido && fimValido;
+        });
+
+        const totalOrgaos = new Set(
+            orgaosAtuais.map(orgao => orgao.idOrgao)
+        ).size;
+
+        const contarFuncao = funcao =>
+            orgaosAtuais.filter(orgao =>
+                (orgao.titulo || "").trim().toLowerCase() ===
+                funcao.toLowerCase()
+            ).length;
+
+        const titulares = contarFuncao("Titular");
+        const suplentes = contarFuncao("Suplente");
+        const coordenadores = contarFuncao("Coordenador");
+
+        
+const totalFuncoes = titulares + suplentes + coordenadores;
+
+const funcoes = [
+    { nome: "Titulares", quantidade: titulares },
+    { nome: "Suplentes", quantidade: suplentes },
+    { nome: "Coordenadores", quantidade: coordenadores }
+];
+
+indicadoresOrgaos.innerHTML = `
+    <div class="resumo-orgaos">
+        <div class="total-orgaos">
+            <strong>${totalOrgaos}</strong>
+            <span>órgãos distintos</span>
+        </div>
+
+        <div class="distribuicao-funcoes">
+            <h4>Funções registradas</h4>
+
+            ${funcoes.map(funcao => {
+                const percentual = totalFuncoes > 0
+                    ? (funcao.quantidade / totalFuncoes) * 100
+                    : 0;
+
+                return `
+                    <div class="linha-funcao">
+                        <div class="rotulo-funcao">
+                            <span>${funcao.nome}</span>
+                            <strong>${funcao.quantidade}</strong>
+                        </div>
+                        <div class="barra-funcao">
+                            <span style="width: ${percentual}%"></span>
+                        </div>
+                    </div>
+                `;
+            }).join("")}
+        </div>
+    </div>
+`;
+
+
+        // Considera todas as frentes parlamentares retornadas pela Câmara.
+        const todasAsFrentes = resultadoFrentes.dados || [];
+
+        console.table(
+    todasAsFrentes.map(frente => ({
+        id: frente.id,
+        titulo: frente.titulo
+    }))
+);
+
+        const totalFrentes = new Set(
+         todasAsFrentes.map(frente => frente.id)
+        ).size;
+
+        const selecaoFrentes = [
+    { id: 55688, tema: "Educação" },
+    { id: 55695, tema: "Infraestrutura e transporte" },
+    { id: 55662, tema: "Saúde" },
+    { id: 55605, tema: "Energia e meio ambiente" },
+    { id: 55645, tema: "Trabalho e renda" },
+    { id: 55580, tema: "Direitos sociais" }
+];
+
+const frentesSelecionadas = selecaoFrentes
+    .map(selecao => {
+        const frente = todasAsFrentes.find(
+            item => Number(item.id) === selecao.id
+        );
+
+        return frente
+            ? { ...selecao, titulo: frente.titulo }
+            : null;
+    })
+    .filter(Boolean);
+
+indicadoresFrentes.innerHTML = `
+    <article class="indicador-participacao">
+        <h4>Frentes parlamentares</h4>
+        <strong>${totalFrentes}</strong>
+
+        <p>Exemplos de frentes em diferentes áreas:</p>
+
+        <ul class="lista-frentes-destaque">
+            ${frentesSelecionadas.map(frente => `
+                <li>
+                    <span>${frente.tema}</span>
+                    <strong>${frente.titulo}</strong>
+                </li>
+            `).join("")}
+        </ul>
+    </article>
+`;
 
     } catch (erro) {
         console.error("Erro ao carregar participação:", erro);
 
-        secao.innerHTML = `
-            <h2>Participação na Câmara</h2>
-            <p>Não foi possível carregar as informações de participação.</p>
-        `;
+        indicadoresOrgaos.textContent =
+            "Não foi possível carregar os dados dos órgãos.";
+
+        indicadoresFrentes.textContent =
+            "Não foi possível carregar os dados das frentes parlamentares.";
     }
 }
