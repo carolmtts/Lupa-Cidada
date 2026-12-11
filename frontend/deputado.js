@@ -90,6 +90,8 @@ async function carregarPerfil() {
 
         exibirPerfil(resultado);
 
+        carregarTempoExercicio();
+
         carregarProposicoes();
 
         carregarVotacoes();
@@ -103,6 +105,43 @@ async function carregarPerfil() {
 
         perfil.textContent =
             "Não foi possível carregar o perfil. Tente novamente.";
+    }
+}
+
+async function carregarTempoExercicio() {
+    const container = document.getElementById(
+        "perfil-tempo-exercicio"
+    );
+
+    try {
+        const resposta = await fetch(
+            `${API_URL}/api/deputados/${deputadoId}/tempo-exercicio`
+        );
+
+        if (!resposta.ok) {
+            throw new Error(
+                "Não foi possível consultar o tempo de exercício."
+            );
+        }
+
+        const resultado = await resposta.json();
+        const tempo = resultado.dados;
+
+        container.innerHTML = `
+            <div class="indicador-tempo">
+                <strong>${tempo.tempoEmExercicio}</strong>
+                <span>Tempo em exercício</span>
+            </div>
+
+            <div class="indicador-tempo">
+                <strong>${tempo.tempoEmLicencaOuAfastamento}</strong>
+                <span>Tempo em licença ou afastamento</span>
+            </div>
+        `;
+    } catch (erro) {
+        console.error(erro);
+        container.textContent =
+            "Não foi possível carregar o tempo de exercício parlamentar.";
     }
 }
 
@@ -154,7 +193,12 @@ function exibirPerfil(resultado) {
     `Condição eleitoral: ${deputado.condicaoEleitoral || "Não informada"}`;
 
     resumo.append(partido, estado, situacao, condicao);
-    dadosPrincipais.append(rotulo, nome, resumo);
+
+    const panoramaTempo = document.createElement("div");
+    panoramaTempo.className = "perfil-tempo-exercicio";
+    panoramaTempo.id = "perfil-tempo-exercicio";
+
+    dadosPrincipais.append(rotulo, nome, resumo, panoramaTempo);
     identificacao.append(foto, dadosPrincipais);
 
     const contato = document.createElement("div");

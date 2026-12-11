@@ -87,6 +87,200 @@ public async Task<JsonElement> BuscarHistoricoDeputadoAsync(int deputadoId)
     return resposta.GetProperty("dados").Clone();
 }
 
+
+
+private static DateTime? ObterDataHistorico(JsonElement registro)
+{
+    if (!registro.TryGetProperty("dataHora", out var data))
+    {
+        return null;
+    }
+
+    var valor = data.GetString();
+
+    if (string.IsNullOrWhiteSpace(valor))
+    {
+        return null;
+    }
+
+    if (DateTime.TryParse(
+        valor,
+        CultureInfo.InvariantCulture,
+        DateTimeStyles.None,
+        out var dataConvertida))
+    {
+        return dataConvertida;
+    }
+
+    return null;
+}
+
+public TempoExercicioDeputadoDto CalcularTempoExercicioDeputado(
+    JsonElement historico)
+{
+    var resultado = new TempoExercicioDeputadoDto();
+
+    var registros = historico
+        .EnumerateArray()
+        .Select(registro => new
+        {
+            Registro = registro,
+            Data = ObterDataHistorico(registro)
+        })
+        .Where(item => item.Data.HasValue)
+        .OrderBy(item => item.Data)
+        .ToList();
+
+    DateTime? inicioPeriodo = null;
+    string? tipoPeriodo = null;
+
+    void AcumularPeriodo(DateTime fim)
+    {
+        if (!inicioPeriodo.HasValue || tipoPeriodo == null)
+        {
+            return;
+        }
+
+        double dias = Math.Max(
+            0,
+            (fim - inicioPeriodo.Value).TotalDays
+        );
+
+        switch (tipoPeriodo)
+        {
+            case "exercicio":
+                resultado.DiasEmExercicio += dias;
+                break;
+
+            case "licenca":
+                resultado.DiasEmLicencaOuAfastamento += dias;
+                break;
+
+            case "nao_classificado":
+                resultado.DiasNaoClassificados += dias;
+                break;
+        }
+    }
+
+    foreach (var item in registros)
+    {
+        var registro = item.Registro;
+        var data = item.Data!.Value;
+
+        string situacao = registro
+            .GetProperty("situacao")
+            .GetString()?
+            .Trim()
+            .ToUpperInvariant() ?? "";
+
+        string descricao = registro
+            .GetProperty("descricaoStatus")
+            .GetString()?
+            .Trim()
+            .ToUpperInvariant() ?? "";
+
+        string? novoPeriodo = null;
+
+        if (situacao == "EXERCÍCIO")
+        {
+            if (descricao.Contains("ALTERAÇÃO DE PARTIDO"))
+            {
+                continue;
+            }
+
+            if (
+                descricao.Contains("ENTRADA") ||
+                descricao.Contains("REASSUNÇÃO") ||
+                descricao.Contains("POSSE")
+            )
+            {
+                novoPeriodo = "exercicio";
+            }
+            else
+            {
+                continue;
+            }
+        }
+        else if (
+            situacao == "LICENÇA" ||
+            situacao == "AFASTADO"
+        )
+        {
+            novoPeriodo = "licenca";
+        }
+        else if (
+        situacao == "SUSPENSO" ||
+        situacao == "CONVOCADO" ||
+        situacao == "SUPLÊNCIA" ||
+        situacao == "SUPLENCIA"
+        )
+        
+        {
+            novoPeriodo = "nao_classificado";
+        }
+        else if (
+            situacao == "FIM_MANDATO" ||
+            situacao == "VACÂNCIA" ||
+            situacao == "VACANCIA"
+        )
+        {
+            AcumularPeriodo(data);
+            inicioPeriodo = null;
+            tipoPeriodo = null;
+            continue;
+        }
+        else
+        {
+            continue;
+        }
+
+        AcumularPeriodo(data);
+
+        inicioPeriodo = data;
+        tipoPeriodo = novoPeriodo;
+    }
+
+    if (inicioPeriodo.HasValue)
+    {
+        AcumularPeriodo(DateTime.Now);
+    }
+
+    resultado.TempoEmExercicio =
+    FormatarDuracao(resultado.DiasEmExercicio);
+
+resultado.TempoEmLicencaOuAfastamento =
+    FormatarDuracao(resultado.DiasEmLicencaOuAfastamento);
+
+resultado.TempoNaoClassificado =
+    FormatarDuracao(resultado.DiasNaoClassificados);
+
+return resultado;
+}
+
+private static string FormatarDuracao(double totalDias)
+{
+    int diasRestantes = (int)Math.Floor(totalDias);
+
+    int anos = diasRestantes / 365;
+    diasRestantes %= 365;
+
+    int meses = diasRestantes / 30;
+    diasRestantes %= 30;
+
+    var partes = new List<string>();
+
+    if (anos > 0)
+        partes.Add($"{anos} {(anos == 1 ? "ano" : "anos")}");
+
+    if (meses > 0)
+        partes.Add($"{meses} {(meses == 1 ? "mês" : "meses")}");
+
+    if (diasRestantes > 0 || partes.Count == 0)
+        partes.Add($"{diasRestantes} {(diasRestantes == 1 ? "dia" : "dias")}");
+
+    return string.Join(", ", partes);
+}
+
 public async Task<JsonElement> BuscarSituacoesDeputadoAsync()
 {
     const string endereco =

@@ -2336,3 +2336,35 @@ footer p {
 #categorias-despesas h3 {
     margin-bottom: 20px;
 }
+
+.perfil-tempo-exercicio {
+    display: flex;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.indicador-tempo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 14px;
+    background-color: #eaf0ee;
+    border-radius: 8px;
+    width: fit-content;
+}
+
+.indicador-tempo strong {
+    color: var(--azul-marinho);
+    font-size: 1rem;
+}
+
+.indicador-tempo span {
+    color: var(--texto-suave);
+    font-size: 0.75rem;
+}
+
+@media (max-width: 600px) {
+    .perfil-tempo-exercicio {
+        grid-template-columns: 1fr;
+    }
+}

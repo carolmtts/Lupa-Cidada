@@ -94,6 +94,44 @@ app.MapGet("/api/deputados/{id:int}", async (
     }
 });
 
+app.MapGet("/api/deputados/{id:int}/tempo-exercicio", async (
+    int id,
+    CamaraService camaraService) =>
+{
+    if (id <= 0)
+    {
+        return Results.BadRequest(
+            "Informe um código válido de parlamentar."
+        );
+    }
+
+    try
+    {
+        var historico =
+            await camaraService.BuscarHistoricoDeputadoAsync(id);
+
+        var tempo =
+            camaraService.CalcularTempoExercicioDeputado(historico);
+
+        return Results.Ok(new
+        {
+            fonte = "Câmara dos Deputados",
+            consultadoEm = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(
+                DateTimeOffset.UtcNow,
+                "America/Sao_Paulo"
+            ),
+            deputadoId = id,
+            dados = tempo
+        });
+    }
+    catch (HttpRequestException)
+    {
+        return Results.Problem(
+            "Não foi possível calcular o tempo de exercício parlamentar."
+        );
+    }
+});
+
 app.MapGet("/api/deputados/situacoes", async (
     CamaraService camaraService) =>
 {
