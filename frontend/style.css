@@ -1059,6 +1059,28 @@ footer p {
     line-height: 1.6;
 }
 
+#lista-proposicoes .proposicao-temas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#lista-proposicoes .etiqueta-tema {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 16px;
+    background-color: #eaf0ee;
+    color: var(--verde-petroleo);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+#lista-proposicoes .etiqueta-nao-classificada {
+    background-color: #fff2cc;
+    color: #795b12;
+}
+
 #lista-proposicoes .proposicao-data {
     margin: auto 0 0;
     padding-top: 8px;
@@ -1360,6 +1382,10 @@ footer p {
 
 #lista-proposicoes {
     display: none;
+}
+
+#pagina-proposicoes #lista-proposicoes {
+    display: grid;
 }
 
 #perfil-deputado .perfil-resumo {
@@ -2367,4 +2393,104 @@ footer p {
     .perfil-tempo-exercicio {
         grid-template-columns: 1fr;
     }
+}
+
+#nome-deputado-proposicoes {
+    margin: 8px 0 24px;
+    color: var(--azul-petroleo);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.explicacao-tipo-proposicao {
+    margin-top: 18px;
+    padding: 16px 20px;
+    background-color: #eaf0ee;
+    border-left: 4px solid var(--verde-petroleo);
+    border-radius: 8px;
+    color: var(--texto);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.filtros-proposicoes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 28px;
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.filtro-proposicao {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filtro-proposicao[hidden] {
+    display: none;
+}
+
+.filtro-proposicao label {
+    color: var(--azul-marinho);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.filtro-proposicao select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: var(--texto);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.filtro-proposicao select:focus {
+    outline: 2px solid var(--verde-petroleo);
+    outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+    .filtros-proposicoes {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 20px;
+    }
+}
+
+#lista-proposicoes .proposicoes-controles button:last-child:not(:disabled) {
+    background-color: var(--azul-petroleo);
+    border-color: var(--azul-petroleo);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+#lista-proposicoes .proposicoes-controles button:last-child:not(:disabled):hover {
+    background-color: var(--azul-marinho);
+    border-color: var(--azul-marinho);
+}
+
+#pagina-proposicoes #lista-proposicoes {
+    padding-bottom: 32px;
+}
+
+#pagina-proposicoes > .sobretitulo {
+    margin-top: 40px;
+}
+
+#pagina-proposicoes > .sobretitulo {
+    font-size: 0.95rem;
+}
+
+#pagina-proposicoes > .sobretitulo {
+    display: inline-block;
+    margin-bottom: 24px;
 }

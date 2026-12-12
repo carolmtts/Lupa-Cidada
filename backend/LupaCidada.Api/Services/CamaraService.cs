@@ -292,12 +292,23 @@ public async Task<JsonElement> BuscarSituacoesDeputadoAsync()
     return resposta.GetProperty("dados").Clone();
 }
 
-public async Task<JsonElement> BuscarProposicoesAsync(int deputadoId)
+public async Task<JsonElement> BuscarProposicoesAsync(
+    int deputadoId,
+    int? codTema = null
+)
 {
     var todasProposicoes = new List<JsonElement>();
 
     var endereco =
-        $"https://dadosabertos.camara.leg.br/api/v2/proposicoes?idDeputadoAutor={deputadoId}&itens=100";
+    $"https://dadosabertos.camara.leg.br/api/v2/proposicoes?idDeputadoAutor={deputadoId}&itens=100";
+
+if (codTema.HasValue)
+{
+    endereco += $"&codTema={codTema.Value}";
+}
+
+Console.WriteLine($"Código do tema recebido: {codTema}");
+Console.WriteLine($"Endereço enviado à Câmara: {endereco}");
 
     while (!string.IsNullOrEmpty(endereco))
     {
@@ -870,6 +881,19 @@ var resposta =
 
     return resultados;
 }
+
+
+public async Task<JsonElement> BuscarTemasProposicoesAsync(int ano)
+{
+    var endereco =
+        $"https://dadosabertos.camara.leg.br/arquivos/proposicoesTemas/json/proposicoesTemas-{ano}.json";
+
+    var resposta =
+        await _httpClient.GetFromJsonAsync<JsonElement>(endereco);
+
+    return resposta.GetProperty("dados").Clone();
+}
+
 
 }
 

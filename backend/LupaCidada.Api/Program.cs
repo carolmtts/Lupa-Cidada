@@ -157,6 +157,7 @@ app.MapGet("/api/deputados/situacoes", async (
 // Proposições do deputado
 app.MapGet("/api/deputados/{id:int}/proposicoes", async (
     int id,
+    int? codTema,
     CamaraService camaraService) =>
 {
     if (id <= 0)
@@ -168,8 +169,11 @@ app.MapGet("/api/deputados/{id:int}/proposicoes", async (
 
     try
     {
+
+        Console.WriteLine($"Tema recebido pelo endpoint: {codTema}");
+
         var proposicoes =
-            await camaraService.BuscarProposicoesAsync(id);
+    await camaraService.BuscarProposicoesAsync(id, codTema);
 
         return Results.Ok(new
         {
@@ -253,6 +257,14 @@ app.MapGet("/api/proposicoes/tipos", async (
             "Não foi possível consultar os tipos de proposições na Câmara dos Deputados."
         );
     }
+});
+
+app.MapGet("/api/proposicoes/classificacoes/{ano:int}", async (
+    int ano,
+    CamaraService camaraService) =>
+{
+    var temas = await camaraService.BuscarTemasProposicoesAsync(ano);
+    return Results.Ok(temas);
 });
 
 

@@ -1,1 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Proposições Parlamentares | Lupa Cidadã</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1>Lupa Cidadã</h1>
+
+            <nav>
+                <a href="index.html">Início</a>
+                <a href="deputados.html">Deputados</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="pagina-proposicoes">
+            <a id="voltar-perfil-proposicoes" class="sobretitulo">
+    ← Voltar ao perfil
+</a>
+            <h2>Proposições parlamentares</h2>
+
+            <p id="nome-deputado-proposicoes">
+            Carregando identificação do parlamentar...
+            </p>
+
+            <p>
+                Consulte as proposições apresentadas ou acompanhadas
+                pelo deputado federal na Câmara dos Deputados.
+            </p>
+
+            <div id="mensagem-proposicoes" class="mensagem-status">
+            Aguardando consulta das proposições...
+            </div>
+
+            
+<div class="filtros-proposicoes">
+
+    <div class="filtro-proposicao">
+        <label for="criterio-filtro-proposicao">
+            Filtrar proposições por
+        </label>
+        <select id="criterio-filtro-proposicao">
+            <option value="">Selecione um critério</option>
+            <option value="tipo">Tipo de proposição</option>
+            <option value="ano">Ano de apresentação</option>
+            <option value="tema">Assunto (tema)</option>
+        </select>
+    </div>
+
+    <div class="filtro-proposicao" id="campo-filtro-tipo" hidden>
+        <label for="filtro-tipo-proposicao">Tipo de proposição</label>
+        <select id="filtro-tipo-proposicao">
+            <option value="">Todos os tipos</option>
+        </select>
+    </div>
+
+    <div class="filtro-proposicao" id="campo-filtro-ano" hidden>
+        <label for="filtro-ano-proposicao">Ano de apresentação</label>
+        <select id="filtro-ano-proposicao">
+            <option value="">Todos os anos</option>
+        </select>
+    </div>
+
+    <div class="filtro-proposicao" id="campo-filtro-tema" hidden>
+        <label for="filtro-tema-proposicao">Assunto (tema)</label>
+        <select id="filtro-tema-proposicao">
+            <option value="">Todos os temas</option>
+        </select>
+    </div>
+
+</div>
+
+
+<div id="explicacao-tipo-proposicao"
+     class="explicacao-tipo-proposicao" hidden>
+</div>
+
+<div id="lista-proposicoes"></div>
+        </section>
+
+    </main>
+
+    <script src="proposicoes.js"></script>
+</body>
+</html>

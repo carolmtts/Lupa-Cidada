@@ -62,7 +62,7 @@ const deputadoId = parametros.get("id");
 
 document.getElementById("ver-todas-proposicoes")
     .addEventListener("click", () => {
-        window.location.href = "proposicoes.html";
+        window.location.href = `proposicoes.html?id=${deputadoId}`;
     });
 
 
@@ -1117,7 +1117,7 @@ if (!exibirLista) {
     return;
 }
 
-
+// A partir daqui começa a montagem da lista de proposições.
     let paginaAtual = 1;
 
     if (!proposicoes || proposicoes.length === 0) {
