@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Despesas Parlamentares | Lupa Cidadã</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1>Lupa Cidadã</h1>
+
+            <nav>
+                <a href="index.html">Início</a>
+                <a href="deputados.html">Deputados</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="pagina-despesas">
+            <a id="voltar-perfil-despesas" class="sobretitulo">
+    ← Voltar ao perfil
+</a>
+            <h2>Despesas parlamentares</h2>
+
+            <p id="nome-deputado-despesas">
+            Carregando identificação do parlamentar...
+            </p>
+
+            <p>
+                Consulte os documentos de despesas registrados na Câmara
+                dos Deputados em nome deste parlamentar. Os valores
+                apresentados correspondem aos registros disponíveis na
+                fonte oficial.
+            </p>
+
+            <div id="mensagem-despesas" class="mensagem-status">
+            Aguardando consulta das despesas...
+            </div>
+
+
+<div id="resumo-despesas"></div>
+
+
+<div class="filtros-proposicoes">
+
+    <div class="filtro-proposicao">
+        <label for="filtro-ano-despesa">Ano</label>
+        <select id="filtro-ano-despesa">
+            <option value="">Todos os anos</option>
+        </select>
+    </div>
+
+    <div class="filtro-proposicao">
+        <label for="filtro-tipo-despesa">Tipo de despesa</label>
+        <select id="filtro-tipo-despesa">
+            <option value="">Todos os tipos</option>
+        </select>
+    </div>
+
+</div>
+
+
+<div id="lista-despesas"></div>
+
+<p class="observacao-despesas">
+    *Glosa é um valor de despesa questionado ou não reconhecido para
+    reembolso. Esse registro, isoladamente, não comprova irregularidade.
+    A ausência de registros em determinado período não significa
+    necessariamente que não houve despesas.
+</p>
+        </section>
+
+    </main>
+
+    <script src="despesas.js"></script>
+</body>
+</html>

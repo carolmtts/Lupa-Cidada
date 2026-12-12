@@ -2494,3 +2494,117 @@ footer p {
     display: inline-block;
     margin-bottom: 24px;
 }
+/* Páginas de detalhe: órgãos, frentes, despesas e votações */
+#pagina-orgaos > .sobretitulo,
+#pagina-frentes > .sobretitulo,
+#pagina-despesas > .sobretitulo,
+#pagina-votacoes > .sobretitulo {
+    display: inline-block;
+    margin-top: 40px;
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+}
+
+.mensagem-status {
+    margin-top: 20px;
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+}
+
+#lista-orgaos,
+#lista-frentes,
+#lista-despesas,
+#lista-votacoes {
+    display: grid;
+    gap: 16px;
+    margin-top: 24px;
+    padding-bottom: 32px;
+}
+
+#lista-orgaos .card p,
+#lista-frentes .card p,
+#lista-despesas .card p {
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: var(--texto-suave);
+}
+
+#lista-orgaos .card a,
+#lista-frentes .card a,
+#lista-despesas .card a {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--azul-petroleo);
+    font-weight: bold;
+}
+
+.paginacao-lista {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+}
+
+.paginacao-contagem {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+}
+
+.paginacao-controles {
+    display: flex;
+    gap: 10px;
+}
+
+.paginacao-controles button {
+    padding: 10px 18px;
+    border-radius: 7px;
+    border: 1px solid var(--borda);
+    background-color: #ffffff;
+    color: var(--texto);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.paginacao-controles button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.paginacao-controles button:last-child:not(:disabled) {
+    background-color: var(--azul-petroleo);
+    border-color: var(--azul-petroleo);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.paginacao-controles button:last-child:not(:disabled):hover {
+    background-color: var(--azul-marinho);
+    border-color: var(--azul-marinho);
+}
+
+.observacao-despesas {
+    margin-top: 8px;
+    color: var(--texto-suave);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+#pagina-despesas #resumo-despesas {
+    margin-bottom: 8px;
+}
+
+#pagina-despesas #resumo-despesas > p {
+    grid-column: 1 / -1;
+    color: var(--texto-suave);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+    .paginacao-lista {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

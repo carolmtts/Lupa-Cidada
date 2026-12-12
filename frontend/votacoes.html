@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Votações | Lupa Cidadã</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1>Lupa Cidadã</h1>
+
+            <nav>
+                <a href="index.html">Início</a>
+                <a href="deputados.html">Deputados</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="pagina-votacoes">
+            <a id="voltar-perfil-votacoes" class="sobretitulo">
+    ← Voltar ao perfil
+</a>
+            <h2>Votações</h2>
+
+            <p id="nome-deputado-votacoes">
+            Carregando identificação do parlamentar...
+            </p>
+
+            <p>
+                Consulte os votos individuais registrados na Câmara dos
+                Deputados em nome deste parlamentar.
+            </p>
+
+            <p>
+                Nem todas as votações registram individualmente o voto de
+                cada parlamentar. Por isso, a ausência de um registro não
+                significa necessariamente que o parlamentar esteve ausente
+                ou deixou de votar.
+            </p>
+
+            <div id="mensagem-votacoes" class="mensagem-status">
+            Aguardando consulta das votações...
+            </div>
+
+
+<div class="filtros-proposicoes">
+
+    <div class="filtro-proposicao">
+        <label for="filtro-voto">Voto registrado</label>
+        <select id="filtro-voto">
+            <option value="">Todos os votos</option>
+        </select>
+    </div>
+
+    <div class="filtro-proposicao">
+        <label for="filtro-ano-votacao">Ano</label>
+        <select id="filtro-ano-votacao">
+            <option value="">Todos os anos</option>
+        </select>
+    </div>
+
+    <div class="filtro-proposicao">
+        <label for="ordenacao-votacoes">Ordenar por</label>
+        <select id="ordenacao-votacoes">
+            <option value="recentes">Mais recentes primeiro</option>
+            <option value="antigas">Mais antigas primeiro</option>
+        </select>
+    </div>
+
+</div>
+
+
+<div id="lista-votacoes"></div>
+        </section>
+
+    </main>
+
+    <script src="votacoes.js"></script>
+</body>
+</html>

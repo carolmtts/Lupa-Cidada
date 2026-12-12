@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Órgãos da Câmara | Lupa Cidadã</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1>Lupa Cidadã</h1>
+
+            <nav>
+                <a href="index.html">Início</a>
+                <a href="deputados.html">Deputados</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="pagina-orgaos">
+            <a id="voltar-perfil-orgaos" class="sobretitulo">
+    ← Voltar ao perfil
+</a>
+            <h2>Órgãos da Câmara</h2>
+
+            <p id="nome-deputado-orgaos">
+            Carregando identificação do parlamentar...
+            </p>
+
+            <p>
+                Consulte os órgãos (comissões, bancadas e outras instâncias)
+                dos quais o deputado federal participa ou já participou na
+                Câmara dos Deputados.
+            </p>
+
+            <div id="mensagem-orgaos" class="mensagem-status">
+            Aguardando consulta dos órgãos...
+            </div>
+
+
+<div class="filtros-proposicoes">
+
+    <div class="filtro-proposicao">
+        <label for="filtro-situacao-orgao">Situação</label>
+        <select id="filtro-situacao-orgao">
+            <option value="ativos">Somente órgãos atuais</option>
+            <option value="todos">Todos os órgãos</option>
+            <option value="encerrados">Somente encerrados</option>
+        </select>
+    </div>
+
+    <div class="filtro-proposicao">
+        <label for="filtro-funcao-orgao">Função exercida</label>
+        <select id="filtro-funcao-orgao">
+            <option value="">Todas as funções</option>
+        </select>
+    </div>
+
+    <div class="filtro-proposicao">
+        <label for="ordenacao-orgaos">Ordenar por</label>
+        <select id="ordenacao-orgaos">
+            <option value="vigencia">Mais recentes primeiro</option>
+            <option value="nome">Nome do órgão</option>
+        </select>
+    </div>
+
+</div>
+
+
+<div id="lista-orgaos"></div>
+        </section>
+
+    </main>
+
+    <script src="orgaos.js"></script>
+</body>
+</html>

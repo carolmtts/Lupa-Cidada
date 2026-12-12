@@ -65,6 +65,38 @@ document.getElementById("ver-todas-proposicoes")
         window.location.href = `proposicoes.html?id=${deputadoId}`;
     });
 
+const linkTodosOrgaos = document.querySelector(
+    "#panorama-orgaos .botao-participacao"
+);
+
+if (linkTodosOrgaos) {
+    linkTodosOrgaos.href = `orgaos.html?id=${deputadoId}`;
+}
+
+const linkTodasFrentes = document.querySelector(
+    "#panorama-frentes .botao-participacao"
+);
+
+if (linkTodasFrentes) {
+    linkTodasFrentes.href = `frentes.html?id=${deputadoId}`;
+}
+
+const linkTodosDocumentos = document.querySelector(
+    "#categorias-despesas .botao-despesas"
+);
+
+if (linkTodosDocumentos) {
+    linkTodosDocumentos.href = `despesas.html?id=${deputadoId}`;
+}
+
+const linkTodasVotacoes = document.querySelector(
+    "#indicadores-votacoes .botao-votacoes"
+);
+
+if (linkTodasVotacoes) {
+    linkTodasVotacoes.href = `votacoes.html?id=${deputadoId}`;
+}
+
 
 // Inicia a busca.
 carregarPerfil();

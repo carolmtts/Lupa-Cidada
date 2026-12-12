@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Frentes Parlamentares | Lupa Cidadã</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1>Lupa Cidadã</h1>
+
+            <nav>
+                <a href="index.html">Início</a>
+                <a href="deputados.html">Deputados</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="pagina-frentes">
+            <a id="voltar-perfil-frentes" class="sobretitulo">
+    ← Voltar ao perfil
+</a>
+            <h2>Frentes parlamentares</h2>
+
+            <p id="nome-deputado-frentes">
+            Carregando identificação do parlamentar...
+            </p>
+
+            <p>
+                Consulte as frentes parlamentares das quais o deputado
+                federal participa ou já participou na Câmara dos Deputados.
+                Frentes parlamentares reúnem deputados interessados em
+                defender ou discutir um tema específico.
+            </p>
+
+            <div id="mensagem-frentes" class="mensagem-status">
+            Aguardando consulta das frentes...
+            </div>
+
+
+<div class="filtros-proposicoes">
+
+    <div class="filtro-proposicao">
+        <label for="filtro-legislatura-frente">Legislatura</label>
+        <select id="filtro-legislatura-frente">
+            <option value="">Todas as legislaturas</option>
+        </select>
+    </div>
+
+    <div class="filtro-proposicao">
+        <label for="ordenacao-frentes">Ordenar por</label>
+        <select id="ordenacao-frentes">
+            <option value="legislatura">Legislatura mais recente</option>
+            <option value="titulo">Título da frente</option>
+        </select>
+    </div>
+
+</div>
+
+
+<div id="lista-frentes"></div>
+        </section>
+
+    </main>
+
+    <script src="frentes.js"></script>
+</body>
+</html>
